@@ -10,11 +10,13 @@ public class PlayerHeat : MonoBehaviour
     public float currentTemp = 100;
 
     private float defaultDeltaTemp = -1f;
-    private float deltaTemp = 0.1f; // O ile się będzie zmieniać temperatura na sekundę
+    private float deltaTemp = -1f; // O ile się będzie zmieniać temperatura na sekundę
+    public static PlayerHeat instance;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        instance = this;
     }
 
     // Update is called once per frame
