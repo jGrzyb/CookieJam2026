@@ -7,7 +7,7 @@ public class ConeTest : MonoBehaviour
 
     void Start()
     {
-        coneVision.onPlayerDetected.AddListener(OnPlayerDetected);
+        // coneVision.onPlayerEntered.AddListener(OnPlayerEntered);
         StartCoroutine(ConeTestCoroutine());
     }
 
@@ -16,13 +16,18 @@ public class ConeTest : MonoBehaviour
         while(true)
         {
             Vector2 direction = Random.onUnitCircle.normalized;
-            coneVision.setDirection(direction);
+            coneVision.SetDirection(direction);
             yield return new WaitForSeconds(1f);
         }
     }
 
-    private void OnPlayerDetected(GameObject player)
+    private void OnPlayerEntered(GameObject player)
     {
-        Debug.Log("Player detected: " + player.transform.position);
+        Debug.Log("Player entered: " + player.transform.position);
+    }
+
+    private void OnPlayerExited(GameObject player)
+    {
+        Debug.Log("Player exited: " + player.transform.position);
     }
 }

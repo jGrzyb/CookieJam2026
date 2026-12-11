@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.h8man.2d.navmeshplus": "https://github.com/h8man/NavMeshPlus.git",
     "com.unity.2d.animation": "17.0.4",
     "com.unity.2d.aseprite": "7.0.2",
     "com.unity.2d.physics": "1.2.0",
