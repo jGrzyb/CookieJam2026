@@ -3,6 +3,17 @@ using UnityEngine.AI;
 
 public class EnemyMovement : MonoBehaviour
 {
+    public enum MovementGoal
+    {
+        None,
+        Random,
+        Random_plus_heat,
+        Patrol
+    }
+
+
+    [SerializeField] private MovementGoal movement = MovementGoal.None;
+    [SerializeField] private HeatingRoom heat = null;
     [SerializeField] private float chaseTimeout = 5f;
     [SerializeField] private float chaseOvershootDistance = 10f;
     [SerializeField] private float randomMoveRadius = 5f;
@@ -61,7 +72,18 @@ public class EnemyMovement : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player");
         playerDie = player.GetComponent<PlayerDie>();
-        InvokeRepeating(nameof(RandomDestination), 0f, 5f);
+
+        if(movement == MovementGoal.Random)
+        {
+            InvokeRepeating(nameof(RandomDestination), 0f, 5f);
+        }
+
+        if (movement == MovementGoal.Random_plus_heat)
+        {
+            InvokeRepeating(nameof(RandomPlusHeatDestination), 0f, 5f);
+        }
+
+
     }
 
     void FixedUpdate()
@@ -69,6 +91,15 @@ public class EnemyMovement : MonoBehaviour
         bool is_attacking = attackTimer > attackTimeout;
         if (!is_attacking)
         {
+            if (movement == MovementGoal.Random_plus_heat)
+            {
+                if ((heat.transform.position - this.transform.position).magnitude < 3.0)
+                {
+                    UpdateWhenInHeat();
+                }
+            }
+
+
             chaseTimer = Mathf.Max(0f, chaseTimer - Time.fixedDeltaTime);
             Vector2 lookDirection;
             if (coneVision.IsPlayerInSight)
@@ -116,6 +147,7 @@ public class EnemyMovement : MonoBehaviour
         }
         if (is_attacking)
         {
+            agent.SetDestination(transform.position);
             layingTimer += Time.deltaTime;
             attackCone.gameObject.SetActive(true);
             attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, layingTimer / attackAni);
@@ -164,6 +196,37 @@ public class EnemyMovement : MonoBehaviour
         Vector2 newDestination = transform.position + new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius;
         randomDestination = newDestination;
     }
+
+    public float heat_happy = 10.0f;
+    public bool exploring = true;
+    private void RandomPlusHeatDestination()
+    {
+        if (exploring)
+        {
+            heat_happy -= 1.0f;
+            Vector2 randomDirection = Random.insideUnitCircle.normalized;
+            Vector2 newDestination = transform.position + new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius *2.0f;
+            randomDestination = newDestination;
+            if (heat_happy<=0.0)
+            {
+                exploring = false;
+            }
+        }
+        else
+        {
+            randomDestination = heat.transform.position;
+            if (Random.Range(0, 5) + heat_happy > 10.0f)
+            {
+                exploring = true;
+            }
+        }
+    }
+
+    private void UpdateWhenInHeat()
+    {
+        heat_happy += Time.deltaTime;
+    }
+
 
     void OnDrawGizmos()
     {
