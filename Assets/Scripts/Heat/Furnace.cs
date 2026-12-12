@@ -6,6 +6,7 @@ public class Furnace : MonoBehaviour
     private HeatingRoom heatingRoom;
     [SerializeField]
     private LayerMask playerLayerMask;
+    public GameObject lightView;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,6 +21,10 @@ public class Furnace : MonoBehaviour
             heatingRoom.isOn = true;
             WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
             // TODO odpala dupny dźwięk ale niewidzialny + cutscenka
+            if (lightView != null)
+            {
+                lightView.SetActive(true);
+            }
         }
     }
 }
