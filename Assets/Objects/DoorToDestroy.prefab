@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5511821554442211000}
   - component: {fileID: 3476395668093916921}
   - component: {fileID: 7374235050193660115}
+  - component: {fileID: 5578169854969997909}
   m_Layer: 0
   m_Name: DoorToDestroy
   m_TagString: Untagged
@@ -155,6 +156,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorToDestroy
   interactionRadius: 2
   interactionOffset: {x: 0, y: 0}
+--- !u!114 &5578169854969997909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3013433907559520335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
+  m_OverrideArea: 1
+  m_Area: 1
+  m_IgnoreFromBuild: 0
+  m_AffectedAgents: ffffffffi
 --- !u!1001 &2887272091507286598
 PrefabInstance:
   m_ObjectHideFlags: 0
