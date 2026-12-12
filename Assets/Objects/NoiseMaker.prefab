@@ -101,8 +101,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5168781069049484047}
-  - component: {fileID: 5705971244746097315}
   - component: {fileID: 8326876826034124020}
+  - component: {fileID: 5208212743728689613}
   m_Layer: 0
   m_Name: NoiseMaker
   m_TagString: Untagged
@@ -126,20 +126,6 @@ Transform:
   - {fileID: 3358222383997197952}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5705971244746097315
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5862205983806079155}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca38228b92c859a0ca2a7f1544183338, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NoiseMaker
-  noiseRadius: 5
-  noiseParticleSystemPrefab: {fileID: 4691767019850055351, guid: 18396036bf5d0e5c18ab5e659bc4ddbc, type: 3}
 --- !u!61 &8326876826034124020
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -186,3 +172,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &5208212743728689613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5862205983806079155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8b89b086712498588eb0c8cae9536ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NoiseMakerOnWalk
+  noiseRadius: 5
+  noiseParticleSystemPrefab: {fileID: 4691767019850055351, guid: 18396036bf5d0e5c18ab5e659bc4ddbc, type: 3}

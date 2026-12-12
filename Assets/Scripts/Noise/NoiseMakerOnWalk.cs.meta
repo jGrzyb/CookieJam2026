@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: c8b89b086712498588eb0c8cae9536ca
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - noiseParticleSystemPrefab: {fileID: 4691767019850055351, guid: 18396036bf5d0e5c18ab5e659bc4ddbc, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

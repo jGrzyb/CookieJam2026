@@ -150,10 +150,10 @@ public class EnemyMovement : MonoBehaviour
         }
     }
 
-    public void OnNoiseHeard(Collider2D noiseCollider)
+    public void OnNoiseHeard(Vector2 noisePosition)
     {
-        Debug.Log("Noise heard at position: " + noiseCollider.transform.position);
-        lastPlayerPositionExtended = noiseCollider.transform.position;
+        Debug.Log("Noise heard at position: " + noisePosition);
+        lastPlayerPositionExtended = noisePosition;
         chaseTimer = chaseTimeout;
     }
 

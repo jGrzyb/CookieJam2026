@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: fc710cbddc0ab14feae7f2ce0df59f7b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - noiseParticleSystem: {fileID: 4691767019850055351, guid: 18396036bf5d0e5c18ab5e659bc4ddbc, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
