@@ -11,6 +11,7 @@ public class PickableItem : MonoBehaviour
     }
     public Type itemType;
     public GameObject prefab;
+    
 
 
     public void PickUp()
@@ -23,6 +24,15 @@ public class PickableItem : MonoBehaviour
     {
         //Debug.Log(other.name);
         if (other.CompareTag("Player"))
+        {
+            WeaponHolder.instance.itemInProximity = this;
+        }
+    }
+    
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        Debug.Log(other.name);
+        if (other.CompareTag("Player") && WeaponHolder.instance.itemInProximity == null)
         {
             WeaponHolder.instance.itemInProximity = this;
         }

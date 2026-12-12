@@ -1,11 +1,9 @@
 using UnityEngine;
 
-public class Furnace : MonoBehaviour
+public class Furnace : IInteractable
 {
     [SerializeField]
     private HeatingRoom heatingRoom;
-    [SerializeField]
-    private LayerMask playerLayerMask;
     public GameObject lightView;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -14,7 +12,7 @@ public class Furnace : MonoBehaviour
         WeaponHolder.instance.onItemUsed.AddListener(TurnOnFurnace);
     }
 
-    void TurnOnFurnace()
+    protected override void Interact()
     {
         bool physicsOverlap = Physics2D.OverlapCircle(transform.position, 3f, playerLayerMask);
         Debug.Log("Furn");

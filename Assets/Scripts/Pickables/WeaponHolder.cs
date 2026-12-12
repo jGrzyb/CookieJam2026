@@ -23,6 +23,7 @@ public class WeaponHolder : MonoBehaviour
     public InputAction attackAction;
     public PickableItem itemInProximity;
 
+    [SerializeField] private LayerMask PickupLayers;
     
     public UnityEvent onItemUsed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -45,6 +46,8 @@ public class WeaponHolder : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Collider2D[] itemsInProximity = Physics2D.;
+            
         if (attackAction.WasPressedThisFrame())
         {
             onItemUsed.Invoke();
