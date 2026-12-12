@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -71,9 +70,10 @@ public class EnemyMovement : MonoBehaviour
         if (!is_attacking)
         {
             chaseTimer = Mathf.Max(0f, chaseTimer - Time.fixedDeltaTime);
+            Vector2 lookDirection;
             if (coneVision.IsPlayerInSight)
             {
-
+                lookDirection = (player.transform.position - transform.position).normalized;
                 chaseTimer = chaseTimeout;
                 lastKnownPlayerPosition = player.transform.position;
                 agent.SetDestination(lastKnownPlayerPosition);
@@ -91,16 +91,20 @@ public class EnemyMovement : MonoBehaviour
             else if (chaseTimer > 0f)
             {
                 agent.SetDestination(lastPlayerPositionExtended);
+                lookDirection = (lastPlayerPositionExtended - (Vector2)transform.position).normalized;
             }
             else
             {
                 agent.SetDestination(randomDestination);
+                lookDirection = agent.velocity.magnitude > 0f ? agent.velocity.normalized : coneVision.transform.right;
             }
+
+            Vector2 newConeDirection = Vector2.Lerp(coneVision.transform.right, lookDirection, Time.fixedDeltaTime * coneRotationSpeed);
+            coneVision.SetDirection(newConeDirection);
 
             if (agent.velocity.magnitude > 0f)
             {
                 Vector2 newDirection = Vector2.Lerp(coneVision.transform.right, agent.velocity.normalized, Time.fixedDeltaTime * coneRotationSpeed);
-                coneVision.SetDirection(newDirection);
                 attackCone.SetDirection(newDirection);
             }
             attackCone.gameObject.SetActive(false);
@@ -145,6 +149,13 @@ public class EnemyMovement : MonoBehaviour
                 attackTimer = 0.0f;
             }
         }
+    }
+
+    public void OnNoiseHeard(Collider2D noiseCollider)
+    {
+        Debug.Log("Noise heard at position: " + noiseCollider.transform.position);
+        lastPlayerPositionExtended = noiseCollider.transform.position;
+        chaseTimer = chaseTimeout;
     }
 
     private void RandomDestination()
