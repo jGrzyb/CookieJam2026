@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 // using System;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 
@@ -19,26 +20,41 @@ public class WeaponHolder : MonoBehaviour
     [SerializeField] private Sprite axeSprite;
     [SerializeField] private Sprite woodSprite;
     public InputAction equipAction;
-    public PickableItem itmeInProximity;
+    public InputAction attackAction;
+    public PickableItem itemInProximity;
+
     
+    public UnityEvent onItemUsed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         instance = this;
         equipAction = InputSystem.actions.FindAction("Interact");
+        attackAction = InputSystem.actions.FindAction("Attack");
+    }
+
+    public void DropItem()
+    {
+        if(holdingType == PickableItem.Type.NONE)
+            return;
+        Instantiate(itemPrefabs[holdingType], LookAtMouse.instance.transform.position,
+            LookAtMouse.instance.transform.rotation);
+        holdingType = PickableItem.Type.NONE;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(equipAction.WasPressedThisFrame() && instance.holdingType == PickableItem.Type.NONE && instance.itmeInProximity != null)
+        if (attackAction.WasPressedThisFrame())
         {
-            itmeInProximity.PickUp();
-        } else if (equipAction.WasPressedThisFrame() && instance.holdingType != PickableItem.Type.NONE)
+            onItemUsed.Invoke();
+        }
+        if(equipAction.WasPressedThisFrame() && instance.holdingType == PickableItem.Type.NONE && instance.itemInProximity != null)
         {
-            Instantiate(itemPrefabs[holdingType], LookAtMouse.instance.transform.position,
-                LookAtMouse.instance.transform.rotation);
-            holdingType = PickableItem.Type.NONE;
+            itemInProximity.PickUp();
+        } else if (equipAction.WasPressedThisFrame())
+        {
+            DropItem();
             // copyOfHoldedItem = null;
         }
         switch (holdingType)

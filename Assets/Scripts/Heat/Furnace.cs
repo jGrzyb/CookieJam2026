@@ -1,0 +1,25 @@
+using UnityEngine;
+
+public class Furnace : MonoBehaviour
+{
+    [SerializeField]
+    private HeatingRoom heatingRoom;
+    [SerializeField]
+    private LayerMask playerLayerMask;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        WeaponHolder.instance.onItemUsed.AddListener(TurnOnFurnace);
+    }
+
+    void TurnOnFurnace()
+    {
+        bool physicsOverlap = Physics2D.OverlapCircle(transform.position, 2f, playerLayerMask);
+        if (physicsOverlap && WeaponHolder.instance.holdingType == PickableItem.Type.WOOD)
+        {
+            heatingRoom.isOn = true;
+            WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
+            // TODO odpala dupny dźwięk ale niewidzialny + cutscenka
+        }
+    }
+}
