@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     public float dogeEnergy = 1.0f;
     public float maxDogeEnergy = 1.0f;
     public float dogeDistance = 3.0f;
-    public float dogeRefill = 3.0f;1
+    public float dogeRefill = 3.0f;
     //public InputControl dogeKey;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

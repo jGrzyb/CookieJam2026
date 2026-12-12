@@ -411,6 +411,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Player2_5
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 154
+        width: 4
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12e577ff77b9242679bbbf18b207a203
+      internalID: -982819350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -432,6 +454,7 @@ TextureImporter:
       Player2_2: -1187915874858794847
       Player2_3: 7381125764319795907
       Player2_4: 6066618297632046879
+      Player2_5: -982819350
       Player2_6: 2050812445221926199
       Player2_7: 3507484011900591453
       Player2_9: 38713248846483207
