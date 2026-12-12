@@ -186,7 +186,7 @@ public class EnemyMovement : MonoBehaviour
 
     public void OnNoiseHeard(Vector2 noisePosition)
     {
-        Debug.Log("Noise heard at position: " + noisePosition);
+        //Debug.Log("Noise heard at position: " + noisePosition);
         lastPlayerPositionExtended = noisePosition;
         chaseTimer = chaseTimeout;
     }
