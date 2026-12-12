@@ -15,7 +15,7 @@ public class Furnace : MonoBehaviour
 
     void TurnOnFurnace()
     {
-        bool physicsOverlap = Physics2D.OverlapCircle(transform.position, 2f, playerLayerMask);
+        bool physicsOverlap = Physics2D.OverlapCircle(transform.position, 3f, playerLayerMask);
         if (physicsOverlap && WeaponHolder.instance.holdingType == PickableItem.Type.WOOD)
         {
             heatingRoom.isOn = true;
