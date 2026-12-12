@@ -28,17 +28,24 @@ public class WeaponHolder : MonoBehaviour
         equipAction = InputSystem.actions.FindAction("Interact");
     }
 
+    public void DropItem()
+    {
+        if(holdingType == PickableItem.Type.NONE)
+            return;
+        Instantiate(itemPrefabs[holdingType], LookAtMouse.instance.transform.position,
+            LookAtMouse.instance.transform.rotation);
+        holdingType = PickableItem.Type.NONE;
+    }
+
     // Update is called once per frame
     void Update()
     {
         if(equipAction.WasPressedThisFrame() && instance.holdingType == PickableItem.Type.NONE && instance.itmeInProximity != null)
         {
             itmeInProximity.PickUp();
-        } else if (equipAction.WasPressedThisFrame() && instance.holdingType != PickableItem.Type.NONE)
+        } else if (equipAction.WasPressedThisFrame())
         {
-            Instantiate(itemPrefabs[holdingType], LookAtMouse.instance.transform.position,
-                LookAtMouse.instance.transform.rotation);
-            holdingType = PickableItem.Type.NONE;
+            DropItem();
             // copyOfHoldedItem = null;
         }
         switch (holdingType)

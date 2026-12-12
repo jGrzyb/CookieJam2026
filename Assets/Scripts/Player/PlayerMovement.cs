@@ -6,25 +6,29 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     public float moveSpeed = 5f;
     public InputAction moveAction;
+    public InputAction dodgeAction;
     
     public Animator animator;
     
-    public static Transform playerTransform;
-
-    public float dogeEnergy = 1.0f;
-    public float maxDogeEnergy = 1.0f;
-    public float dogeDistance = 3.0f;
-    public float dogeRefill = 3.0f;
+    public static PlayerMovement instance;
+    
+    public float dodgeDistance = 3.0f;
+    public float getUpTime = 1.0f;
+    public float slideTime = 0.5f;
+    private float dodgeTimer = 0.0f;
     private PlayerHeat heat = null;
+    public bool isDodging = false;
     //public InputControl dogeKey;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerTransform = transform;
+        instance = this;
+        //playerTransform = transform;
         rb = GetComponent<Rigidbody2D>();
         moveAction = InputSystem.actions.FindAction("Move");
         moveAction.Enable();
-        heat = GetComponent<PlayerHeat>();
+        dodgeAction = InputSystem.actions.FindAction("Jump");
+        dodgeAction.Enable();
     }
 
     // Update is called once per frame
@@ -36,36 +40,40 @@ public class PlayerMovement : MonoBehaviour
 
     void Movement()
     {
+        if(isDodging)
+        {
+            return;
+        }
         animator.SetFloat("Speed", rb.linearVelocity.magnitude);
         rb.linearVelocity = (moveAction.ReadValue<Vector2>()).normalized * moveSpeed;
     }
 
     void Dodge()
     {
-        
-        // to doge guard attack
-        dogeEnergy = Mathf.Min(dogeEnergy + Time.deltaTime * dogeRefill, maxDogeEnergy);
-        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()); mousePos.z = 0.0f;
-        Vector3 transformPos = transform.position;
-        Vector3 direction = (mousePos - transformPos).normalized;
-        //wanted  "dogeKey.IsPressed()" but no seting up in editor
-        //if (Keyboard.current.qKey.IsPressed())
-        if(Mouse.current.leftButton.IsPressed())
+        if (dodgeAction.triggered && !isDodging)
         {
-            if (dogeEnergy >= 0.9f && heat.currentTemp > 10.0)
+            isDodging = true;
+            rb.AddForce(LookAtMouse.instance.transform.up * dodgeDistance, ForceMode2D.Impulse);
+            WeaponHolder.instance.DropItem();
+            animator.SetTrigger("Dodge");
+        }
+
+        if (isDodging)
+        {
+            dodgeTimer += Time.deltaTime;
+            if (dodgeTimer >= slideTime)
             {
-                Debug.Log("DOGE!!!!!!!!!!!");
-                Debug.Log(transformPos);
-                Debug.Log(mousePos);
-                Debug.Log(direction);
-                dogeEnergy = 0.0f;
-                heat.currentTemp -= 6.0f;
-                Vector3 newPostion = transformPos + direction * dogeDistance;
-                Debug.Log(newPostion);
-                transform.position = newPostion;
+                rb.linearVelocity = Vector2.zero;
+                PlayerHeat.instance.SetSnowDeltaTemp();
+            }
+            if (dodgeTimer >= getUpTime)
+            {
+                PlayerHeat.instance.SetDefaultDeltaTemp();
+                animator.SetTrigger("StandUp");
+                isDodging = false;
+                dodgeTimer = 0.0f;
             }
         }
         
-            
     }
 }

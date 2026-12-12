@@ -25,7 +25,7 @@ public class HeatingRoom : MonoBehaviour
     {
         if (isPlayerInRoom)
         {
-            float currentDistance = Vector2.Distance(PlayerMovement.playerTransform.position, furnacePosition.position);
+            float currentDistance = Vector2.Distance(PlayerMovement.instance.transform.position, furnacePosition.position);
             float distanceFactor  = radius / currentDistance;
             float adjustedHeatingTemp = Mathf.Clamp(heatingTemp * distanceFactor, 0, maxHeatingTemp);
             // Debug.Log("Current Distance: " + currentDistance + ", Distance Factor: " + distanceFactor + ", Adjusted Heating Temp: " + adjustedHeatingTemp);

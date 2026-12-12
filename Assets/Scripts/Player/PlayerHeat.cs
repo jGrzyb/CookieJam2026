@@ -10,6 +10,8 @@ public class PlayerHeat : MonoBehaviour
     public float currentTemp = 100;
 
     private float defaultDeltaTemp = -1f;
+    private float snowDeltaTemp = -10f;
+    
     private float deltaTemp = -1f; // O ile się będzie zmieniać temperatura na sekundę
     public static PlayerHeat instance;
     private PlayerDie die;
@@ -39,6 +41,11 @@ public class PlayerHeat : MonoBehaviour
         deltaTemp = defaultDeltaTemp;
     }
     
+    public void SetSnowDeltaTemp()
+    {
+        deltaTemp = snowDeltaTemp;
+    }
+
     public void SetSpeedDeltaTemp(float newDeltaTemp)
     {
         deltaTemp = newDeltaTemp;
