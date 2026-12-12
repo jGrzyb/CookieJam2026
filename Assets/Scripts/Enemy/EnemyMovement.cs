@@ -20,6 +20,8 @@ public class EnemyMovement : MonoBehaviour
     private Vector2 lastKnownPlayerPosition;
     private bool isPlayerInSight;
 
+    [SerializeField] private GameObject targetDebug;
+    [SerializeField] private Collider2D attackCone;
 
     void Awake()
     {
@@ -121,6 +123,7 @@ public class EnemyMovement : MonoBehaviour
     {
         Random,
         Chase,
+        Attack,
         
     }
 }
