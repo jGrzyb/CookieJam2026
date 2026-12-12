@@ -5,7 +5,9 @@ using UnityEngine.AI;
 public class EnemyMovement : MonoBehaviour
 {
     [SerializeField] private float chaseTimeout = 5f;
+    [SerializeField] private float chaseOvershootDistance = 20f;
     [SerializeField] private float randomMoveRadius = 5f;
+    [SerializeField] private LayerMask layerMaskChase;
 
     private ConeVision coneVision;
     private NavMeshAgent agent;
@@ -15,6 +17,8 @@ public class EnemyMovement : MonoBehaviour
     private Coroutine chaseTimeoutCoroutine;
 
     private Vector2 randomDestination;
+    private Vector2 lastKnownPlayerPosition;
+    private bool isPlayerInSight;
 
 
     void Awake()
@@ -37,6 +41,11 @@ public class EnemyMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (isPlayerInSight)
+        {
+            lastKnownPlayerPosition = player.transform.position;
+        }
+
         switch (currentState)
         {
             case MovementState.Random:
@@ -62,12 +71,13 @@ public class EnemyMovement : MonoBehaviour
     {
         if (player != null)
         {
-            agent.SetDestination(player.transform.position);
+            agent.SetDestination(lastKnownPlayerPosition);
         }
     }
 
     private void OnPlayerInSightChanged(bool isInSight)
     {
+        isPlayerInSight = isInSight;
         if (isInSight)
         {
             currentState = MovementState.Chase;
@@ -80,6 +90,17 @@ public class EnemyMovement : MonoBehaviour
         else
         {
             chaseTimeoutCoroutine = StartCoroutine(ChaseTimeoutCoroutine());
+            Vector2 lastPlayerPositionExtended = lastKnownPlayerPosition + (lastKnownPlayerPosition - (Vector2)transform.position).normalized * chaseOvershootDistance;
+            RaycastHit2D hit = Physics2D.Raycast(
+                transform.position, 
+                (lastPlayerPositionExtended - (Vector2)transform.position).normalized, 
+                Vector2.Distance(transform.position, lastPlayerPositionExtended),
+                layerMaskChase);
+            if (hit.collider)
+            {
+                lastPlayerPositionExtended = hit.point;
+            }
+            agent.SetDestination(lastPlayerPositionExtended);
         }
     }
 
@@ -99,6 +120,7 @@ public class EnemyMovement : MonoBehaviour
     private enum MovementState
     {
         Random,
-        Chase
+        Chase,
+        
     }
 }
