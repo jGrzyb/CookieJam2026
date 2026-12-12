@@ -441,10 +441,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc3b03a9aff0f480a8cd2a1afeef5b5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponHolder
+  itemPrefabs:
+  - key: 0
+    value: {fileID: 4444816932458798647, guid: 567356192fa8e44459cbdb5c76aac33a, type: 3}
+  - key: 1
+    value: {fileID: 4444816932458798647, guid: 567356192fa8e44459cbdb5c76aac33a, type: 3}
+  - key: 2
+    value: {fileID: 335255665557279310, guid: 8dada43086a9d409fa10fcc0f1900840, type: 3}
   holdingType: 0
   itemSprite: {fileID: 4398291503607410451}
   axeSprite: {fileID: -982819350, guid: 5ac954bff233a41f5968031e028f4ff9, type: 3}
   woodSprite: {fileID: 7381125764319795907, guid: 5ac954bff233a41f5968031e028f4ff9, type: 3}
+  equipAction:
+    m_Name: Equip
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: d6f3c0fb-86f1-4175-ad75-cc25b930444c
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  itmeInProximity: {fileID: 0}
 --- !u!1 &8530935086005006652
 GameObject:
   m_ObjectHideFlags: 0
@@ -527,7 +545,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3345508739736421500, guid: 5ac954bff233a41f5968031e028f4ff9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

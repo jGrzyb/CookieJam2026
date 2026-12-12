@@ -1,9 +1,17 @@
+using System;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class LookAtMouse : MonoBehaviour
 {
+    public static LookAtMouse instance;
+
+    private void Start()
+    {
+        instance = this;
+    }
+
     // Update is called once per frame
     void Update()
     {

@@ -1,8 +1,15 @@
+using System.Collections.Generic;
+// using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 public class WeaponHolder : MonoBehaviour
 {
+    [SerializeField]
+    Dictionary<PickableItem.Type, GameObject> itemPrefabs = new Dictionary<PickableItem.Type, GameObject>();
+    
+
     
     public static WeaponHolder instance;
 
@@ -26,7 +33,13 @@ public class WeaponHolder : MonoBehaviour
     {
         if(equipAction.WasPressedThisFrame() && instance.holdingType == PickableItem.Type.NONE && instance.itmeInProximity != null)
         {
-            instance.itmeInProximity.PickUp();
+            itmeInProximity.PickUp();
+        } else if (equipAction.WasPressedThisFrame() && instance.holdingType != PickableItem.Type.NONE)
+        {
+            Instantiate(itemPrefabs[holdingType], LookAtMouse.instance.transform.position,
+                LookAtMouse.instance.transform.rotation);
+            holdingType = PickableItem.Type.NONE;
+            // copyOfHoldedItem = null;
         }
         switch (holdingType)
         {

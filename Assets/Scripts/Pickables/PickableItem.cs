@@ -10,7 +10,7 @@ public class PickableItem : MonoBehaviour
         WOOD
     }
     public Type itemType;
-
+    public GameObject prefab;
 
 
     public void PickUp()
