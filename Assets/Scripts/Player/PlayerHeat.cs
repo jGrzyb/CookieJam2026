@@ -12,11 +12,13 @@ public class PlayerHeat : MonoBehaviour
     private float defaultDeltaTemp = -1f;
     private float deltaTemp = -1f; // O ile się będzie zmieniać temperatura na sekundę
     public static PlayerHeat instance;
+    private PlayerDie die;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         instance = this;
+        die = GetComponentInChildren<PlayerDie>();
     }
 
     // Update is called once per frame
@@ -26,7 +28,7 @@ public class PlayerHeat : MonoBehaviour
         currentTemp = Mathf.Clamp(currentTemp, 0, maxTemp);
         if (currentTemp <= 0)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            die.die();
         }
 
         heatSlider.value = currentTemp;

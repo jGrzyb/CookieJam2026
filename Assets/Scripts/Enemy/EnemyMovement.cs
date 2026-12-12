@@ -12,13 +12,25 @@ public class EnemyMovement : MonoBehaviour
     private ConeVision coneVision;
     private NavMeshAgent agent;
     private GameObject player;
+    private PlayerDie playerDie;
 
     private Vector2 randomDestination;
     private Vector2 lastKnownPlayerPosition;
     private Vector2 lastPlayerPositionExtended;
     private float chaseTimer = 0f;
 
+    [SerializeField] private GameObject targetDebug;
+    private ConeVision attackCone;
+    private bool isAttackDone = false;
+    [SerializeField] private float attackTimer = 0f;
+    [SerializeField] private float attackTimeout = 1f;
+    [SerializeField] private float attackAni = 0.2f;
 
+    [SerializeField] private float layingTimer = 0f;
+    [SerializeField] private float layingTimeout = 1.5f;
+
+    public GameObject enemySprite;
+    [SerializeField] private GameObject enemySpriteLay;
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -26,51 +38,116 @@ public class EnemyMovement : MonoBehaviour
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         
-        coneVision = GetComponentInChildren<ConeVision>();
+        ConeVision[] cones = GetComponentsInChildren<ConeVision>();
+        attackCone = null;
+        coneVision = null;
+        //coneVision = GetComponentsInChildren<ConeVision>();
+        foreach (ConeVision cone in cones)
+        {
+            if (cone.isAttactCone)
+            {
+                attackCone = cone;
+            }
+            else
+            {
+                coneVision = cone;
+            }
+        }
+        if (attackCone == null) { Debug.LogError("AttackCone component not found in children."); }
         if (coneVision == null) { Debug.LogError("ConeVision component not found in children."); }
     }
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
+        playerDie = player.GetComponent<PlayerDie>();
         InvokeRepeating(nameof(RandomDestination), 0f, 5f);
     }
 
     void FixedUpdate()
     {
-        chaseTimer = Mathf.Max(0f, chaseTimer - Time.fixedDeltaTime);
-        Vector2 lookDirection;
-        if (coneVision.IsPlayerInSight)
+        bool is_attacking = attackTimer > attackTimeout;
+        if (!is_attacking)
         {
-            lookDirection = (player.transform.position - transform.position).normalized;
-            chaseTimer = chaseTimeout;
-            lastKnownPlayerPosition = player.transform.position;
-            agent.SetDestination(lastKnownPlayerPosition);
-            lastPlayerPositionExtended = lastKnownPlayerPosition + (lastKnownPlayerPosition - (Vector2)transform.position).normalized * chaseOvershootDistance;
-            RaycastHit2D hit = Physics2D.Raycast(
-                transform.position, 
-                (lastPlayerPositionExtended - (Vector2)transform.position).normalized, 
-                Vector2.Distance(transform.position, lastPlayerPositionExtended),
-                layerMaskObstacle);
-            if (hit.collider)
+            chaseTimer = Mathf.Max(0f, chaseTimer - Time.fixedDeltaTime);
+            Vector2 lookDirection;
+            if (coneVision.IsPlayerInSight)
             {
-                lastPlayerPositionExtended = hit.point;
+                lookDirection = (player.transform.position - transform.position).normalized;
+                chaseTimer = chaseTimeout;
+                lastKnownPlayerPosition = player.transform.position;
+                agent.SetDestination(lastKnownPlayerPosition);
+                lastPlayerPositionExtended = lastKnownPlayerPosition + (lastKnownPlayerPosition - (Vector2)transform.position).normalized * chaseOvershootDistance;
+                RaycastHit2D hit = Physics2D.Raycast(
+                    transform.position,
+                    (lastPlayerPositionExtended - (Vector2)transform.position).normalized,
+                    Vector2.Distance(transform.position, lastPlayerPositionExtended),
+                    layerMaskObstacle);
+                if (hit.collider)
+                {
+                    lastPlayerPositionExtended = hit.point;
+                }
+            }
+            else if (chaseTimer > 0f)
+            {
+                agent.SetDestination(lastPlayerPositionExtended);
+                lookDirection = (lastPlayerPositionExtended - (Vector2)transform.position).normalized;
+            }
+            else
+            {
+                agent.SetDestination(randomDestination);
+                lookDirection = agent.velocity.magnitude > 0f ? agent.velocity.normalized : coneVision.transform.right;
+            }
+
+            Vector2 newConeDirection = Vector2.Lerp(coneVision.transform.right, lookDirection, Time.fixedDeltaTime * coneRotationSpeed);
+            coneVision.SetDirection(newConeDirection);
+
+            if (agent.velocity.magnitude > 0f)
+            {
+                Vector2 newDirection = Vector2.Lerp(coneVision.transform.right, agent.velocity.normalized, Time.fixedDeltaTime * coneRotationSpeed);
+                attackCone.SetDirection(newDirection);
+            }
+            attackCone.gameObject.SetActive(false);
+            attackTimer = coneVision.IsPlayerInSight ? attackTimer +Time.deltaTime : 0f;
+            layingTimer = 0.0f;
+            isAttackDone = false;
+            enemySprite.SetActive(true);
+            enemySpriteLay.SetActive(false);
+        }
+        if (is_attacking)
+        {
+            layingTimer += Time.deltaTime;
+            attackCone.gameObject.SetActive(true);
+            attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, layingTimer / attackAni);
+            if (layingTimer > attackAni)
+            {
+                attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, 0.2f);
+                enemySpriteLay.SetActive(true);
+                enemySprite.SetActive(false);
+                enemySpriteLay.transform.position=0.5f*( player.transform.position+transform.position);
+                if (!isAttackDone)
+                {
+                    isAttackDone = true;
+                    if (attackCone.isPlayerInCone)
+                    {
+                        playerDie.die();
+                    }
+                    if (coneVision.isPlayerInCone)
+                    {
+                        playerDie.die();
+                    }
+                }
+            }
+            if (layingTimer > layingTimeout)
+            {
+                if (coneVision.isPlayerInCone)
+                {
+                    Destroy(gameObject);
+                }
+                //playerDie.die();
+                attackTimer = 0.0f;
             }
         }
-        else if (chaseTimer > 0f)
-        {
-            agent.SetDestination(lastPlayerPositionExtended);
-            lookDirection = (lastPlayerPositionExtended - (Vector2)transform.position).normalized;
-
-        }
-        else
-        {
-            agent.SetDestination(randomDestination);
-            lookDirection = agent.velocity.magnitude > 0f ? agent.velocity.normalized : coneVision.transform.right;
-        }
-
-        Vector2 newDirection = Vector2.Lerp(coneVision.transform.right, lookDirection, Time.fixedDeltaTime * coneRotationSpeed);
-        coneVision.SetDirection(newDirection);
     }
 
     public void OnNoiseHeard(Collider2D noiseCollider)
