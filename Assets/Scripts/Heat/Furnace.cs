@@ -1,21 +1,13 @@
 using UnityEngine;
 
-public class Furnace : MonoBehaviour
+public class Furnace : IInteractable
 {
     [SerializeField]
     private HeatingRoom heatingRoom;
-    [SerializeField]
-    private LayerMask playerLayerMask;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        WeaponHolder.instance.onItemUsed.AddListener(TurnOnFurnace);
-    }
 
-    void TurnOnFurnace()
+    protected override void Interact()
     {
-        bool physicsOverlap = Physics2D.OverlapCircle(transform.position, 2f, playerLayerMask);
-        if (physicsOverlap && WeaponHolder.instance.holdingType == PickableItem.Type.WOOD)
+        if (WeaponHolder.instance.holdingType == PickableItem.Type.WOOD)
         {
             heatingRoom.isOn = true;
             WeaponHolder.instance.holdingType = PickableItem.Type.NONE;

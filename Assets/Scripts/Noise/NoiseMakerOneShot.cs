@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class NoiseMakerOneShot : NoiseMaker
 {
-    private ParticleSystem noiseParticleSystem;
+    public ParticleSystem noiseParticleSystem { get; private set; }
 
     protected override void Awake()
     {
