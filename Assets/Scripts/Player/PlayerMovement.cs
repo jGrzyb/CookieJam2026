@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     public float dogeEnergy = 1.0f;
     public float maxDogeEnergy = 1.0f;
     public float dogeDistance = 3.0f;
-    public float dogeRefill = 3.0f;
+    public float dogeRefill = 3.0f;1
     //public InputControl dogeKey;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,9 +28,19 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Movement();
+        Dodge();
+    }
+
+    void Movement()
+    {
         animator.SetFloat("Speed", rb.linearVelocity.magnitude);
         rb.linearVelocity = (moveAction.ReadValue<Vector2>()).normalized * moveSpeed;
+    }
 
+    void Dodge()
+    {
+        
         // to doge guard attack
         dogeEnergy = Mathf.Min(dogeEnergy + Time.deltaTime * dogeRefill, maxDogeEnergy);
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()); mousePos.z = 0.0f;
@@ -52,5 +62,7 @@ public class PlayerMovement : MonoBehaviour
                 transform.position = newPostion;
             }
         }
+        
+            
     }
 }
