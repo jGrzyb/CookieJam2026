@@ -136,9 +136,10 @@ public class EnemyMovement : MonoBehaviour
             }
             if (layingTimer > layingTimeout)
             {
-                if (coneVision.isPlayerInCone)
+                if (coneVision.isPlayerInCone && WeaponHolder.instance.holdingType == PickableItem.Type.AXE)
                 {
                     Destroy(gameObject);
+                    WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
                 }
                 //playerDie.die();
                 attackTimer = 0.0f;
