@@ -22,6 +22,10 @@ public class PlayerHeat : MonoBehaviour
         instance = this;
         die = GetComponentInChildren<PlayerDie>();
     }
+    public bool IsHeated()
+    {
+        return deltaTemp > 0;
+    }
 
     // Update is called once per frame
     void Update()
