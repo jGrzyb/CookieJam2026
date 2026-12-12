@@ -12,17 +12,23 @@ public class HeatingRoom : MonoBehaviour
     [SerializeField]
     Transform furnacePosition;
     bool isPlayerInRoom = false;
+
+    public bool isOn = false;
+    SpriteRenderer spriteRenderer;
     // float entryDistance = 0;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(!isOn)
+            return;
+            
         if (isPlayerInRoom)
         {
             float currentDistance = Vector2.Distance(PlayerMovement.instance.transform.position, furnacePosition.position);

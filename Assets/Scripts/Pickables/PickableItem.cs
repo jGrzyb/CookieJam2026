@@ -24,7 +24,7 @@ public class PickableItem : MonoBehaviour
         Debug.Log(other.name);
         if (other.CompareTag("Player"))
         {
-            WeaponHolder.instance.itmeInProximity = this;
+            WeaponHolder.instance.itemInProximity = this;
         }
     }
     
@@ -32,7 +32,7 @@ public class PickableItem : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            WeaponHolder.instance.itmeInProximity = null;
+            WeaponHolder.instance.itemInProximity = null;
         }
     }
 }

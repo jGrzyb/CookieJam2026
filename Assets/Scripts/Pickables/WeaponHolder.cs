@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 // using System;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 
@@ -19,13 +20,17 @@ public class WeaponHolder : MonoBehaviour
     [SerializeField] private Sprite axeSprite;
     [SerializeField] private Sprite woodSprite;
     public InputAction equipAction;
-    public PickableItem itmeInProximity;
+    public InputAction attackAction;
+    public PickableItem itemInProximity;
+
     
+    public UnityEvent onItemUsed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         instance = this;
         equipAction = InputSystem.actions.FindAction("Interact");
+        attackAction = InputSystem.actions.FindAction("Attack");
     }
 
     public void DropItem()
@@ -40,9 +45,13 @@ public class WeaponHolder : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(equipAction.WasPressedThisFrame() && instance.holdingType == PickableItem.Type.NONE && instance.itmeInProximity != null)
+        if (attackAction.WasPressedThisFrame())
         {
-            itmeInProximity.PickUp();
+            onItemUsed.Invoke();
+        }
+        if(equipAction.WasPressedThisFrame() && instance.holdingType == PickableItem.Type.NONE && instance.itemInProximity != null)
+        {
+            itemInProximity.PickUp();
         } else if (equipAction.WasPressedThisFrame())
         {
             DropItem();

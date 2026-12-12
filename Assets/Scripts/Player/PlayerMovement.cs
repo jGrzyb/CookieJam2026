@@ -64,7 +64,10 @@ public class PlayerMovement : MonoBehaviour
             if (dodgeTimer >= slideTime)
             {
                 rb.linearVelocity = Vector2.zero;
-                PlayerHeat.instance.SetSnowDeltaTemp();
+                if (PlayerHeat.instance.currentTemp < 0)
+                {
+                   PlayerHeat.instance.SetSnowDeltaTemp();
+                }
             }
             if (dodgeTimer >= getUpTime)
             {

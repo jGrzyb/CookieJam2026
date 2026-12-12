@@ -474,7 +474,20 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
-  itmeInProximity: {fileID: 0}
+  attackAction:
+    m_Name: Attack
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 21cfe354-f8b1-4a0b-9659-3147b68c3358
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  itemInProximity: {fileID: 0}
+  onItemUsed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &5342112918742640785
 MonoBehaviour:
   m_ObjectHideFlags: 0
