@@ -80,7 +80,8 @@ public class EnemyMovement : MonoBehaviour
 
         if (movement == MovementGoal.Random_plus_heat)
         {
-            InvokeRepeating(nameof(RandomPlusHeatDestination), 0f, 5f);
+            InvokeRepeating(nameof(RandomPlusHeatDestination), 0f, 2f);
+            heat_happy = Random.Range(0.0f, 10.0f);
         }
 
 
@@ -203,7 +204,7 @@ public class EnemyMovement : MonoBehaviour
     {
         if (exploring)
         {
-            heat_happy -= 1.0f;
+            heat_happy -= 3.0f;
             Vector2 randomDirection = Random.insideUnitCircle.normalized;
             Vector2 newDestination = transform.position + new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius *2.0f;
             randomDestination = newDestination;

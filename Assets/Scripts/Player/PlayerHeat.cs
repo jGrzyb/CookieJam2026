@@ -9,7 +9,7 @@ public class PlayerHeat : MonoBehaviour
     private float maxTemp = 100;
     public float currentTemp = 100;
 
-    private float defaultDeltaTemp = -1f;
+    [SerializeField] private float defaultDeltaTemp = -1f;
     private float deltaTemp = -1f; // O ile się będzie zmieniać temperatura na sekundę
     public static PlayerHeat instance;
     private PlayerDie die;
