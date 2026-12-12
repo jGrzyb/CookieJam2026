@@ -8,8 +8,9 @@ public class ConeVision : MonoBehaviour
     public bool IsPlayerInSight { get; private set; } = false;
     
     private Collider2D collider;
-    private bool isPlayerInCone = false;
+    public bool isPlayerInCone = false;
     private GameObject player;
+    public bool isAttactCone = false;
 
     void Awake()
     {
@@ -25,13 +26,16 @@ public class ConeVision : MonoBehaviour
     {
         if (isPlayerInCone)
         {
-            RaycastHit2D hit = Physics2D.Raycast(
-                transform.position, 
-                player.transform.position - transform.position, 
+            if (!isAttactCone)
+            {
+                RaycastHit2D hit = Physics2D.Raycast(
+                transform.position,
+                player.transform.position - transform.position,
                 Mathf.Infinity,
                 LayerMask);
-            
-            IsPlayerInSight = hit.collider && hit.collider.CompareTag("Player");
+
+                IsPlayerInSight = hit.collider && hit.collider.CompareTag("Player");
+            }
         }
     }
 
