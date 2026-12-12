@@ -5,9 +5,9 @@ public class ConeVision : MonoBehaviour
 {
     [SerializeField] private LayerMask LayerMask;
 
+    public bool IsPlayerInSight { get; private set; } = false;
+    
     private Collider2D collider;
-    [HideInInspector] public UnityEvent<bool> onPlayerInSightChanged = new();
-
     private bool isPlayerInCone = false;
     private GameObject player;
 
@@ -26,12 +26,12 @@ public class ConeVision : MonoBehaviour
         if (isPlayerInCone)
         {
             RaycastHit2D hit = Physics2D.Raycast(
-            transform.position, 
-            player.transform.position - transform.position, 
-            Mathf.Infinity,
-            LayerMask);
+                transform.position, 
+                player.transform.position - transform.position, 
+                Mathf.Infinity,
+                LayerMask);
             
-            onPlayerInSightChanged.Invoke(hit.collider && hit.collider.CompareTag("Player"));
+            IsPlayerInSight = hit.collider && hit.collider.CompareTag("Player");
         }
     }
 
@@ -53,7 +53,7 @@ public class ConeVision : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isPlayerInCone = false;
-            onPlayerInSightChanged.Invoke(false);
+            IsPlayerInSight = false;
         }
     }
 }
