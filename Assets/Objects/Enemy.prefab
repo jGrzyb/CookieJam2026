@@ -49,7 +49,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   chaseTimeout: 5
+  chaseOvershootDistance: 10
   randomMoveRadius: 5
+  coneRotationSpeed: 10
+  layerMaskObstacle:
+    serializedVersion: 2
+    m_Bits: 384
 --- !u!114 &9030231491844277858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -367,12 +372,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e21cdcf0466d168f814e0ff1270c293, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeVision
-  onPlayerEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  onPlayerExited:
-    m_PersistentCalls:
-      m_Calls: []
   LayerMask:
     serializedVersion: 2
     m_Bits: 448
