@@ -4,6 +4,7 @@ public class Furnace : IInteractable
 {
     [SerializeField]
     private HeatingRoom heatingRoom;
+    public GameObject lightView;
 
     protected override void Interact()
     {

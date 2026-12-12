@@ -3535,6 +3535,22 @@ PrefabInstance:
       propertyPath: heatSlider
       value: 
       objectReference: {fileID: 562611479}
+    - target: {fileID: 2780051354921414125, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
+      propertyPath: axeSprite
+      value: 
+      objectReference: {fileID: -6306086148849396726, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
+    - target: {fileID: 2780051354921414125, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
+      propertyPath: woodSprite
+      value: 
+      objectReference: {fileID: -604864046605985744, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
+    - target: {fileID: 4743838684246379334, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4743838684246379334, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5361195081348117404, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
       propertyPath: m_Name
       value: Player
@@ -3580,8 +3596,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6760243695963334011, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
-      propertyPath: m_NormalizedViewPortRect.height
+      propertyPath: m_NormalizedViewPortRect.width
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7036950464992231282, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
+      propertyPath: m_Size.x
+      value: 2.125
+      objectReference: {fileID: 0}
+    - target: {fileID: 7036950464992231282, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
+      propertyPath: m_Size.y
+      value: 2.125
+      objectReference: {fileID: 0}
+    - target: {fileID: 8893734237899651744, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
