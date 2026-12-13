@@ -572,7 +572,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -7004691514643732683, guid: 4ad17f5e70a5ba0f29122ea9986667d9, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
