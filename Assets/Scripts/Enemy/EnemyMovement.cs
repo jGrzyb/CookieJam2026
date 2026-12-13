@@ -57,6 +57,12 @@ public partial class EnemyMovement : MonoBehaviour
     private Rigidbody2D rb;
     
     public GameObject enemySprite;
+
+    [SerializeField] private GameObject enemyBodyOnGround;
+
+    [SerializeField] private GameObject enemyBodyFalling;
+
+    [SerializeField] private Transform coneRotation;
     // [SerializeField] private GameObject touchHitbox;
     void Awake()
     {
@@ -181,6 +187,19 @@ public partial class EnemyMovement : MonoBehaviour
             Attack();
         }
         HandleWalkAudio(is_attacking);
+    }
+
+    void Die()
+    {
+        if (isInSnow)
+        {
+            Instantiate(enemyBodyOnGround, transform.position, coneRotation.rotation);
+        }
+        else
+        {
+            Instantiate(enemyBodyFalling, transform.position, coneRotation.rotation);
+        }
+        Destroy(this.gameObject);
     }
 
     void Attack()
@@ -367,5 +386,14 @@ public partial class EnemyMovement : MonoBehaviour
 
         Gizmos.color = chaseTimer > 0f ? Color.red : Color.green;
         Gizmos.DrawCube(transform.position, Vector3.one);
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Axe"))
+        {
+            Die();
+            WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
+        }
     }
 }

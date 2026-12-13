@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - RuskiGrab
+  - Axe
   layers:
   - Default
   - TransparentFX
@@ -17,8 +18,8 @@ TagManager:
   - Building
   - Enemy
   - Pickup
-  - 
-  - 
+  - Cone
+  - Axe
   - 
   - 
   - 
