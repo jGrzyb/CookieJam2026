@@ -107,6 +107,8 @@ public partial class EnemyMovement : MonoBehaviour
             InvokeRepeating(nameof(PatrolDestination), 0f, 0.5f);
             road_id = road.new_id;
             road.new_id += 1;
+            Debug.Log("moje id:" + road_id.ToString());
+            road.road_users.Add(this);
         }
 
 
@@ -261,6 +263,8 @@ public partial class EnemyMovement : MonoBehaviour
     int road_point = 0;
     float road_diff = 1.0f;
     float road_time = 0.0f;
+    bool patrol_free_time = true;
+
     private void PatrolDestination() 
     {
         float delta = 0.5f;
@@ -269,23 +273,39 @@ public partial class EnemyMovement : MonoBehaviour
         {
             if(road_point + 1 < road.transform.childCount)
             {
-                Vector2 randomDirection = road.get_point(road_id, road_point + 1);
-                road_diff = road.distance(road_point);
+                randomDestination = road.get_point(road_id, road_point + 1);
+                road_diff = road.distance(road_point)/4.0f;
                 road_time = 0.0f;
                 road_point += 1;
+                patrol_free_time = false;
+                Debug.Log(road_id.ToString() + " " + road_point.ToString() + " GOING TO " + randomDestination.ToString());
             }
             else
             {
-                RandomDestination();
+                Vector2 randomDirection = Random.insideUnitCircle.normalized;
+                randomDestination = road.get_point(road_id, road_point) + 0.5f *new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius;
             }
             
         }
         else
         {
-            Vector2 randomDirection = road.get_point(road_id, road_point );
-        }
-        
+            if (!patrol_free_time)
+            {
+                randomDestination = road.get_point(road_id, road_point);
+                if(((new Vector2(randomDestination.x, randomDestination.y) - randomDestination).magnitude) < 0.1f)
+                {
+                    patrol_free_time = true;
+                }
+            }
+            else
+            {
+                Vector2 randomDirection = Random.insideUnitCircle.normalized;
+                randomDestination = road.get_point(road_id, road_point)+ 0.5f * new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius;
+            }
 
+        }
+        //randomDestination = road.get_point(road_id, 1); ;
+        //Debug.Log(road_id.ToString() + " "+road_point.ToString() + " GOING TO " + randomDestination.ToString());
     }
 
     public float heat_happy = 10.0f;
