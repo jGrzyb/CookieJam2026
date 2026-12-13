@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 
 public class WeaponHolder : MonoBehaviour
@@ -19,9 +20,11 @@ public class WeaponHolder : MonoBehaviour
     public SpriteRenderer itemSprite;
     [SerializeField] private Sprite axeSprite;
     [SerializeField] private Sprite woodSprite;
+    [SerializeField] private Sprite[] axeSwingSprites;
     public InputAction equipAction;
     public InputAction attackAction;
     public PickableItem itemInProximity;
+    public bool isSwinging = false;
 
     [SerializeField] private LayerMask PickupLayers;
     
@@ -45,6 +48,16 @@ public class WeaponHolder : MonoBehaviour
         holdingType = PickableItem.Type.NONE;
     }
 
+    private IEnumerator swingCoroutine()
+    {
+        for(int i = 0; i < axeSwingSprites.Length; i++)
+        {
+            itemSprite.sprite = axeSwingSprites[i];
+            yield return new WaitForSeconds(0.15f);
+        }
+        isSwinging = false;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -53,6 +66,8 @@ public class WeaponHolder : MonoBehaviour
         if (attackAction.WasPressedThisFrame())
         {
             onItemUsed.Invoke();
+            isSwinging = true;
+            StartCoroutine(swingCoroutine());
         }
         if(equipAction.WasPressedThisFrame() && instance.holdingType == PickableItem.Type.NONE && instance.itemInProximity != null)
         {
@@ -68,6 +83,7 @@ public class WeaponHolder : MonoBehaviour
                 itemSprite.enabled = false;
                 break;
             case PickableItem.Type.AXE:
+                if(isSwinging) return;
                 itemSprite.enabled = true;
                 itemSprite.sprite = axeSprite;
                 break;
