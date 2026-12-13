@@ -278,7 +278,7 @@ public partial class EnemyMovement : MonoBehaviour
         Debug.Log("FIREEEEEEE " + noisePosition);
         lastPlayerPositionExtended = noisePosition;
         // if (chaseTimer <= 0f && !notifiedSound.isPlaying) notifiedSound.Play(); 
-        chaseTimer = 30f;
+        chaseTimer = 20f;
     }
 
     private void RandomDestination()
