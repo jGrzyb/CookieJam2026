@@ -23,6 +23,7 @@ public class Furnace : MonoBehaviour
             Debug.Log("ON!!!!!!!!!!");
             heatingRoom.isOn = true;
             WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
+            WeaponHolder.instance.PlayFireSound();
             // TODO odpala dupny dźwięk ale niewidzialny + cutscenka
             Debug.Log(heatingRoom.name);
             //Debug.Log(heatingRoom.transform.parent.name);

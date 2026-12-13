@@ -1,8 +1,12 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+[AutoStaticsCleanup]
+public partial class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] private AudioSource footstepSound;
+    [SerializeField] private AudioSource dodgeSound;
     private Rigidbody2D rb;
     public float moveSpeed = 5f;
     public InputAction moveAction;
@@ -23,6 +27,11 @@ public class PlayerMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
         instance = this;
         //playerTransform = transform;
         rb = GetComponent<Rigidbody2D>();
@@ -42,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
         }
         Movement();
         Dodge();
+        HandleAudio();
     }
 
     void Movement()
@@ -62,6 +72,7 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce(LookAtMouse.instance.transform.up * dodgeDistance, ForceMode2D.Impulse);
             WeaponHolder.instance.DropItem();
             animator.SetTrigger("Dodge");
+            if (!dodgeSound.isPlaying) dodgeSound.Play();
         }
 
         if (isDodging)
@@ -85,5 +96,12 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         
+    }
+
+    private void HandleAudio()
+    {
+        if (!isEnabledToMove) return;
+        else if (!isDodging && rb.linearVelocity.magnitude > 0.1f) { if (!footstepSound.isPlaying) footstepSound.Play(); }
+        else { if (footstepSound.isPlaying) footstepSound.Stop(); }
     }
 }
