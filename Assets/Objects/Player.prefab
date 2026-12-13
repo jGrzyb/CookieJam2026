@@ -95,9 +95,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 1
-    height: 1
+    y: 0.8482906
+    width: 0.538313
+    height: 0.50240386
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -275,15 +275,15 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -982819350, guid: 5ac954bff233a41f5968031e028f4ff9, type: 3}
+  m_Sprite: {fileID: -6306086148849396726, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2.125, y: 2.125}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!1 &5361195081348117404
@@ -423,6 +423,7 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   animator: {fileID: 5518407551810834523}
+  isEnabledToMove: 1
   dodgeDistance: 15
   getUpTime: 0.75
   slideTime: 0.25
