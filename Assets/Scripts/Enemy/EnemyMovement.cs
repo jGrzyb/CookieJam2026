@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.AI;
@@ -111,8 +112,7 @@ public partial class EnemyMovement : MonoBehaviour
         if (movement == MovementGoal.Patrol)
         {
             InvokeRepeating(nameof(PatrolDestination), 0f, 0.5f);
-            road_id = road.new_id;
-            road.new_id += 1;
+            road_id = road.get_new_id();
             Debug.Log("moje id:" + road_id.ToString());
             road.road_users.Add(this);
         }
@@ -279,11 +279,11 @@ public partial class EnemyMovement : MonoBehaviour
         Vector2 newDestination = transform.position + new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius;
         randomDestination = newDestination;
     }
-    int road_point = 0;
+    public int road_point = 0;
     float road_diff = 1.0f;
     float road_time = 0.0f;
     bool patrol_free_time = true;
-
+    public bool loop = true;
     private void PatrolDestination() 
     {
         float delta = 0.5f;
@@ -292,15 +292,28 @@ public partial class EnemyMovement : MonoBehaviour
         {
             if(road_point + 1 < road.transform.childCount)
             {
-                randomDestination = road.get_point(road_id, road_point + 1);
-                road_diff = road.distance(road_point)/4.0f;
-                road_time = 0.0f;
-                road_point += 1;
-                patrol_free_time = false;
-                Debug.Log(road_id.ToString() + " " + road_point.ToString() + " GOING TO " + randomDestination.ToString());
+                if (patrol_free_time)
+                {
+                    randomDestination = road.get_point(road_id, road_point + 1);
+                    road_diff = road.distance(road_point) / 4.0f;
+                    road_time = 0.0f;
+                    road_point += 1;
+                    patrol_free_time = false;
+                    Debug.Log(road_id.ToString() + " " + road_point.ToString() + " GOING TO " + randomDestination.ToString());
+                }
+                    
             }
             else
             {
+                if (loop) {
+
+                    road_point = 0;
+                    randomDestination = road.get_point(road_id, 0);
+                    patrol_free_time = false;
+                    road_time = 0.0f;
+                    road_diff = 45.0f;
+                }
+
                 Vector2 randomDirection = Random.insideUnitCircle.normalized;
                 randomDestination = road.get_point(road_id, road_point) + 0.5f *new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius;
             }
@@ -329,6 +342,7 @@ public partial class EnemyMovement : MonoBehaviour
 
     public float heat_happy = 10.0f;
     public bool exploring = true;
+  
     private void RandomPlusHeatDestination()
     {
         if (exploring)

@@ -8,6 +8,13 @@ public class RoadGen : MonoBehaviour
     public int num = 10;
     public int new_id = 0;
     public List<EnemyMovement> road_users;
+    public int get_new_id()
+    {
+        int res = new_id;
+        new_id = (new_id+ 1)% num;
+        return res;
+    }
+    
     void Start()
     {
         for (int i = 0; i < num; i++)
