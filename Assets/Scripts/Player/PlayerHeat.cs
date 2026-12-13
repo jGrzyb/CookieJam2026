@@ -36,7 +36,7 @@ public partial class PlayerHeat : MonoBehaviour
         currentTemp = Mathf.Clamp(currentTemp, 0, maxTemp);
         if (currentTemp <= 0)
         {
-            die.playerGrabbed();
+            die.playerGrabbed(false);
         }
 
         temperatureUI?.SetTemperaturePercentage(currentTemp / maxTemp);

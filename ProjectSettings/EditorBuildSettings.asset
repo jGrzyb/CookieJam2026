@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/CutScene.unity
     guid: 7e80ae7076d5fd00b8e1e0e2b66d25de
   - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
+    guid: 2f11c49b431e882d1b5447364e45fbaf
+  - enabled: 1
     path: Assets/Scenes/level3.unity
     guid: a059cd7a071924141a1a2c823eeb21c5
   - enabled: 1

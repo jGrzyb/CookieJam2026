@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -6,7 +7,7 @@ using UnityEngine.SceneManagement;
 public partial class PlayerDie : MonoBehaviour
 {
     public float DieTimer = 0.0f;
-    public float MaxDieTime = 2.0f;
+    public float MaxDieTime = 5.0f;
     public bool isDead=false;
     public GameObject body;
     public static PlayerDie instance;
@@ -22,7 +23,7 @@ public partial class PlayerDie : MonoBehaviour
         instance = this;
 
     }
-    public void playerGrabbed()
+    public void playerGrabbed(bool isCaught)
     {
         if (isDead)
             return;
@@ -32,6 +33,7 @@ public partial class PlayerDie : MonoBehaviour
         playerVisuals.SetActive(false);
         deathSound.Play();
         Debug.Log("StartSound");
+        StartCoroutine(ShowDeathScreenCoroutine(isCaught));
     }
 
     // Update is called once per frame
@@ -46,5 +48,20 @@ public partial class PlayerDie : MonoBehaviour
                 SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             }
         }   
+    }
+
+    public IEnumerator ShowDeathScreenCoroutine(bool isCaught)
+    {
+        DeathScreenUI deathScreenUI = FindAnyObjectByType<DeathScreenUI>();
+        if (deathScreenUI != null)
+        {
+            deathScreenUI.ShowDeathScreen(isCaught);
+        }
+        else
+        {
+            Debug.LogError("DeathScreenUI not found in the scene. Please ensure it is present.");
+        }
+
+        yield return new WaitForSeconds(MaxDieTime);
     }
 }
