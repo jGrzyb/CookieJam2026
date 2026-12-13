@@ -390,9 +390,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0.8482906
-    width: 0.538313
-    height: 0.50240386
+    y: 0.0486618
+    width: 2
+    height: 2.0118613
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -1448,7 +1448,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4985343905955271960}
   - component: {fileID: 4888048010812214}
-  m_Layer: 6
+  m_Layer: 12
   m_Name: Killer
   m_TagString: Axe
   m_Icon: {fileID: 0}
@@ -1500,7 +1500,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

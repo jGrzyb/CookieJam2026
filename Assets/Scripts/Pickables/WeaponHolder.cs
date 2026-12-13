@@ -35,6 +35,8 @@ public partial class WeaponHolder : MonoBehaviour
     [SerializeField] private AudioSource fireSound;
 
     [SerializeField] private GameObject axeKillHitbox;
+    [SerializeField] private float useCooldown = 1f;
+    private float timer = 1f;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -59,6 +61,7 @@ public partial class WeaponHolder : MonoBehaviour
     {
         if (holdingType == PickableItem.Type.AXE)
         {
+            timer = 0;
             isSwinging = true;
             for(int i = 0; i < axeSwingSprites.Length; i++)
             {
@@ -74,8 +77,8 @@ public partial class WeaponHolder : MonoBehaviour
     {
         // Collider2D[] itemsInProximity = Physics2D.;
         axeKillHitbox.SetActive(isSwinging);
-            
-        if (attackAction.WasPressedThisFrame())
+        timer += Time.deltaTime;
+        if (attackAction.WasPressedThisFrame() && timer > useCooldown)
         {
             onItemUsed.Invoke();
             StartCoroutine(swingCoroutine());

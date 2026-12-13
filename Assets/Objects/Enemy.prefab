@@ -215,7 +215,7 @@ GameObject:
   - component: {fileID: 5957021539457333297}
   - component: {fileID: 2369116710981990032}
   - component: {fileID: 2065993089562166568}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: GrabHitbox
   m_TagString: RuskiGrab
   m_Icon: {fileID: 0}
@@ -309,7 +309,7 @@ GameObject:
   - component: {fileID: 698331354304091599}
   - component: {fileID: 8103443598476224545}
   - component: {fileID: 6227755018102470494}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: AttackCone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1119,7 +1119,7 @@ GameObject:
   - component: {fileID: 5209323012269779829}
   - component: {fileID: 3514183891202697571}
   - component: {fileID: 6885622630165085643}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
