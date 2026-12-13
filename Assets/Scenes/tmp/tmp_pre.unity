@@ -9611,11 +9611,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6045318139838443629, guid: d9b9b587d84fa634ab56e1ad1c8fbae6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 25
+      value: 22.1
       objectReference: {fileID: 0}
     - target: {fileID: 6045318139838443629, guid: d9b9b587d84fa634ab56e1ad1c8fbae6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -65.1
+      value: -51.5
       objectReference: {fileID: 0}
     - target: {fileID: 6045318139838443629, guid: d9b9b587d84fa634ab56e1ad1c8fbae6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -17612,7 +17612,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6760243695963334011, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
       propertyPath: m_NormalizedViewPortRect.width
-      value: 0.99905044
+      value: 0.9995339
       objectReference: {fileID: 0}
     - target: {fileID: 6760243695963334011, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
       propertyPath: m_NormalizedViewPortRect.height
