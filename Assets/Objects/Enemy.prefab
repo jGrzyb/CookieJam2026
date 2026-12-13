@@ -68,6 +68,7 @@ MonoBehaviour:
   notifiedSound: {fileID: 7568594859420916484}
   walkingSound: {fileID: 6772362349314484151}
   radiusOfHearing: 10
+  road: {fileID: 0}
   targetDebug: {fileID: 0}
   attackTimer: 0
   attackTimeout: 1
@@ -79,6 +80,9 @@ MonoBehaviour:
   isGrabbing: 0
   isInSnow: 0
   enemySprite: {fileID: 6916416149898262867}
+  enemyBodyOnGround: {fileID: 989923550829547288, guid: bb4e821106ca94efaa050ab8f0d66fca, type: 3}
+  enemyBodyFalling: {fileID: 989923550829547288, guid: ce9c84cf1b0744ec7b30062b41b50984, type: 3}
+  coneRotation: {fileID: 5209323012269779829}
   heat_happy: 10
   exploring: 1
 --- !u!114 &9030231491844277858
@@ -211,7 +215,7 @@ GameObject:
   - component: {fileID: 5957021539457333297}
   - component: {fileID: 2369116710981990032}
   - component: {fileID: 2065993089562166568}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: GrabHitbox
   m_TagString: RuskiGrab
   m_Icon: {fileID: 0}
@@ -305,7 +309,7 @@ GameObject:
   - component: {fileID: 698331354304091599}
   - component: {fileID: 8103443598476224545}
   - component: {fileID: 6227755018102470494}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: AttackCone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1115,7 +1119,7 @@ GameObject:
   - component: {fileID: 5209323012269779829}
   - component: {fileID: 3514183891202697571}
   - component: {fileID: 6885622630165085643}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cone
   m_TagString: Untagged
   m_Icon: {fileID: 0}

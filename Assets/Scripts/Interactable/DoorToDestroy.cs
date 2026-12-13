@@ -21,7 +21,7 @@ public class DoorToDestroy : IInteractable
             doorCollider.enabled = false;
             doorSpriteRenderer.enabled = false;
             WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
-            WeaponHolder.instance.PlayAxeSound();
+
             noiseMaker.MakeNoise(transform.position);
             StartCoroutine(DestroyDoorAfterDelay());
         }

@@ -30,6 +30,8 @@ public partial class EnemyMovement : MonoBehaviour
     private NavMeshAgent agent;
     private GameObject player;
     private PlayerDie playerDie;
+    [SerializeField] private RoadGen road;
+    private int road_id;
 
     private Vector2 randomDestination;
     private Vector2 lastKnownPlayerPosition;
@@ -55,6 +57,12 @@ public partial class EnemyMovement : MonoBehaviour
     private Rigidbody2D rb;
     
     public GameObject enemySprite;
+
+    [SerializeField] private GameObject enemyBodyOnGround;
+
+    [SerializeField] private GameObject enemyBodyFalling;
+
+    [SerializeField] private Transform coneRotation;
     // [SerializeField] private GameObject touchHitbox;
     void Awake()
     {
@@ -99,6 +107,14 @@ public partial class EnemyMovement : MonoBehaviour
         {
             InvokeRepeating(nameof(RandomPlusHeatDestination), 0f, 2f);
             heat_happy = Random.Range(0.0f, 10.0f);
+        }
+        if (movement == MovementGoal.Patrol)
+        {
+            InvokeRepeating(nameof(PatrolDestination), 0f, 0.5f);
+            road_id = road.new_id;
+            road.new_id += 1;
+            Debug.Log("moje id:" + road_id.ToString());
+            road.road_users.Add(this);
         }
 
 
@@ -171,6 +187,19 @@ public partial class EnemyMovement : MonoBehaviour
             Attack();
         }
         HandleWalkAudio(is_attacking);
+    }
+
+    void Die()
+    {
+        if (isInSnow)
+        {
+            Instantiate(enemyBodyOnGround, transform.position, coneRotation.rotation);
+        }
+        else
+        {
+            Instantiate(enemyBodyFalling, transform.position, coneRotation.rotation);
+        }
+        Destroy(this.gameObject);
     }
 
     void Attack()
@@ -250,6 +279,53 @@ public partial class EnemyMovement : MonoBehaviour
         Vector2 newDestination = transform.position + new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius;
         randomDestination = newDestination;
     }
+    int road_point = 0;
+    float road_diff = 1.0f;
+    float road_time = 0.0f;
+    bool patrol_free_time = true;
+
+    private void PatrolDestination() 
+    {
+        float delta = 0.5f;
+        road_time += delta;
+        if (road_diff<road_time)
+        {
+            if(road_point + 1 < road.transform.childCount)
+            {
+                randomDestination = road.get_point(road_id, road_point + 1);
+                road_diff = road.distance(road_point)/4.0f;
+                road_time = 0.0f;
+                road_point += 1;
+                patrol_free_time = false;
+                Debug.Log(road_id.ToString() + " " + road_point.ToString() + " GOING TO " + randomDestination.ToString());
+            }
+            else
+            {
+                Vector2 randomDirection = Random.insideUnitCircle.normalized;
+                randomDestination = road.get_point(road_id, road_point) + 0.5f *new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius;
+            }
+            
+        }
+        else
+        {
+            if (!patrol_free_time)
+            {
+                randomDestination = road.get_point(road_id, road_point);
+                if(((new Vector2(randomDestination.x, randomDestination.y) - randomDestination).magnitude) < 0.1f)
+                {
+                    patrol_free_time = true;
+                }
+            }
+            else
+            {
+                Vector2 randomDirection = Random.insideUnitCircle.normalized;
+                randomDestination = road.get_point(road_id, road_point)+ 0.5f * new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius;
+            }
+
+        }
+        //randomDestination = road.get_point(road_id, 1); ;
+        //Debug.Log(road_id.ToString() + " "+road_point.ToString() + " GOING TO " + randomDestination.ToString());
+    }
 
     public float heat_happy = 10.0f;
     public bool exploring = true;
@@ -310,5 +386,14 @@ public partial class EnemyMovement : MonoBehaviour
 
         Gizmos.color = chaseTimer > 0f ? Color.red : Color.green;
         Gizmos.DrawCube(transform.position, Vector3.one);
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Axe"))
+        {
+            Die();
+            WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
+        }
     }
 }
