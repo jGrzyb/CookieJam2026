@@ -24,8 +24,10 @@ AnimationClip:
       value: {fileID: 5445869224302102320, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
     - time: 0.25
       value: {fileID: -310871973, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
+    - time: 0.8333333
+      value: {fileID: -1373583848, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
     - time: 1.8333334
-      value: {fileID: -310871973, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
+      value: {fileID: -1373583848, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
     attribute: m_Sprite
     path: Cone/EnemyVisual
     classID: 212
@@ -51,7 +53,8 @@ AnimationClip:
     pptrCurveMapping:
     - {fileID: 5445869224302102320, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
     - {fileID: -310871973, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
-    - {fileID: -310871973, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
+    - {fileID: -1373583848, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
+    - {fileID: -1373583848, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

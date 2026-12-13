@@ -32,22 +32,24 @@ public class EnemyMovement : MonoBehaviour
 
     [SerializeField] private GameObject targetDebug;
     private ConeVision attackCone;
-    private bool isAttackDone = false;
     [SerializeField] private float attackTimer = 0f;
     [SerializeField] private float attackTimeout = 1f;
     [SerializeField] private float attackForce = 15f;
-    [SerializeField] private float attackAni = 0.2f;
+    [SerializeField] private float grabbingTime = 0.5f;
     
 
     [SerializeField] private float layingTimer = 0f;
     [SerializeField] private float layingTimeout = 1.5f;
 
     [SerializeField] private Animator anim;
-
+    public bool isGrabbing = false;
+    public bool isInSnow = false;
+    private bool isForceAdded = false;
+    
     private Rigidbody2D rb;
     
     public GameObject enemySprite;
-    [SerializeField] private GameObject touchHitbox;
+    // [SerializeField] private GameObject touchHitbox;
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -79,6 +81,7 @@ public class EnemyMovement : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
+        // player = PlayerMovement.instance.gameObject;
         playerDie = player.GetComponent<PlayerDie>();
 
         if(movement == MovementGoal.Random)
@@ -151,9 +154,9 @@ public class EnemyMovement : MonoBehaviour
             attackCone.gameObject.SetActive(false);
             attackTimer = coneVision.IsPlayerInSight ? attackTimer +Time.deltaTime : 0f;
             layingTimer = 0.0f;
-            isAttackDone = false;
+            isForceAdded = false;
             enemySprite.SetActive(true);
-            touchHitbox.SetActive(true);
+            // touchHitbox.SetActive(true);
             
         }
         if (is_attacking)
@@ -164,17 +167,46 @@ public class EnemyMovement : MonoBehaviour
 
     void Attack()
     {
-        agent.SetDestination(transform.position);
-        layingTimer += Time.deltaTime;
-        attackCone.gameObject.SetActive(true);
-        attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, layingTimer / attackAni);
-        touchHitbox.SetActive(true);
-        if (layingTimer > attackAni)
+        
+        if (layingTimer > grabbingTime)
         {
-            attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, 0.2f);
-    
+            isInSnow = true;
+            rb.linearVelocity = Vector2.zero;
+        }
+        if(layingTimer > layingTimeout)
+        {
+            isGrabbing = false;
+            isInSnow = false;
+            agent.enabled = true;
+            layingTimer = 0.0f;
+            attackTimer = 0.0f;
+            anim.SetBool("isAttacking", false);
+            isForceAdded = false;
+            
+        }
+        else
+        {
+            agent.enabled = false;
+            layingTimer += Time.deltaTime;
+            attackCone.gameObject.SetActive(true);
+            isGrabbing = true;
             anim.SetBool("isAttacking", true);
-            // Quaternion rotationTowardsPlayer = Quaternion.LookRotation(Vector2.right, player.transform.position - transform.position);
+            if(isForceAdded == false)
+            {
+                isForceAdded = true;
+                Vector2 rotationTowardsPlayer = (player.transform.position - transform.position).normalized;
+                rb.AddForce(rotationTowardsPlayer * attackForce, ForceMode2D.Impulse);
+            }
+            
+        }
+        // attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, layingTimer / attackAni);
+        // // touchHitbox.SetActive(true);
+        // if (layingTimer > attackAni)
+        // {
+            // attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, 0.2f);
+            //
+            // anim.SetBool("isAttacking", true);
+            // // Quaternion rotationTowardsPlayer = Quaternion.LookRotation(Vector2.right, player.transform.position - transform.position);
             // rb.AddForce(rotationTowardsPlayer * attackForce, ForceMode2D.Impulse);
             // enemySprite.SetActive(false);
             // if (!isAttackDone)
@@ -182,7 +214,7 @@ public class EnemyMovement : MonoBehaviour
             //     isAttackDone = true;
             //
             // }
-        }
+        // }
         // if (layingTimer > layingTimeout)
         // {
         //     if (coneVision.isPlayerInCone && WeaponHolder.instance.holdingType == PickableItem.Type.AXE)
