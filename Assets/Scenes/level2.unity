@@ -16471,18 +16471,6 @@ PrefabInstance:
       propertyPath: heatSlider
       value: 
       objectReference: {fileID: 562611479}
-    - target: {fileID: 2780051354921414125, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
-      propertyPath: axeSwingSprites.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2780051354921414125, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
-      propertyPath: 'axeSwingSprites.Array.data[0]'
-      value: 
-      objectReference: {fileID: 3670272368936831339, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
-    - target: {fileID: 2780051354921414125, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
-      propertyPath: 'axeSwingSprites.Array.data[1]'
-      value: 
-      objectReference: {fileID: -2710113015911802316, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
     - target: {fileID: 5361195081348117404, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
       propertyPath: m_Name
       value: Player
@@ -16526,18 +16514,6 @@ PrefabInstance:
     - target: {fileID: 6215017830422365365, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6760243695963334011, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
-      propertyPath: m_NormalizedViewPortRect.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6760243695963334011, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
-      propertyPath: m_NormalizedViewPortRect.width
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6760243695963334011, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
-      propertyPath: m_NormalizedViewPortRect.height
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

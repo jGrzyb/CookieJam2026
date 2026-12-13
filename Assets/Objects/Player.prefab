@@ -389,10 +389,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
+    x: 0.46619448
     y: 0
-    width: 1
-    height: 1
+    width: 1.6117909
+    height: 1.5042735
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -1022,7 +1022,9 @@ MonoBehaviour:
   itemSprite: {fileID: 4398291503607410451}
   axeSprite: {fileID: -6306086148849396726, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
   woodSprite: {fileID: -604864046605985744, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
-  axeSwingSprites: []
+  axeSwingSprites:
+  - {fileID: 3670272368936831339, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
+  - {fileID: -2710113015911802316, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
   equipAction:
     m_Name: Equip
     m_Type: 0
