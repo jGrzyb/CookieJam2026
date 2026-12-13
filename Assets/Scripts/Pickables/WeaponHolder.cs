@@ -38,8 +38,10 @@ public class WeaponHolder : MonoBehaviour
     {
         if(holdingType == PickableItem.Type.NONE)
             return;
-        Instantiate(itemPrefabs[holdingType], LookAtMouse.instance.transform.position,
+        GameObject item = Instantiate(itemPrefabs[holdingType], LookAtMouse.instance.transform.position,
             LookAtMouse.instance.transform.rotation);
+        Rigidbody2D rb = item.GetComponent<Rigidbody2D>();
+        rb.AddForce(LookAtMouse.instance.transform.up * 5f, ForceMode2D.Impulse);
         holdingType = PickableItem.Type.NONE;
     }
 

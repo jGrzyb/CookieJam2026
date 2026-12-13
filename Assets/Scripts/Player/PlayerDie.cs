@@ -15,6 +15,8 @@ public class PlayerDie : MonoBehaviour
     }
     public void playerGrabbed()
     {
+        if (isDead)
+            return;
         isDead = true;
         Instantiate(body, transform.position, LookAtMouse.instance.transform.rotation);
         PlayerMovement.instance.isEnabledToMove = false;
