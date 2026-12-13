@@ -63,6 +63,7 @@ public partial class WeaponHolder : MonoBehaviour
         {
             timer = 0;
             isSwinging = true;
+            PlayAxeSound();
             for(int i = 0; i < axeSwingSprites.Length; i++)
             {
                 itemSprite.sprite = axeSwingSprites[i];
