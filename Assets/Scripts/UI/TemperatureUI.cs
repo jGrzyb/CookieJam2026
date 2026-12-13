@@ -18,9 +18,10 @@ public class TemperatureUI : MonoBehaviour
 
     public void SetTemperaturePercentage(float temperaturePercentage)
     {
-        currentTemperature = Mathf.Clamp01(temperaturePercentage);
-        heatFillImage.sprite = temperaturePercentage >= currentTemperature ? hotSprite : coldSprite;
-
+        float newTemperature = Mathf.Clamp01(temperaturePercentage);
+        heatFillImage.sprite = newTemperature >= currentTemperature ? hotSprite : coldSprite;
+        
+        currentTemperature = newTemperature;
         float quantizedTemperature = Mathf.Floor(currentTemperature * widthInPixels) / widthInPixels;
         heatSlider.value = quantizedTemperature;
     }
