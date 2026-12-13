@@ -1,13 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using Unity.Scripting.LifecycleManagement;
 
-public class PlayerHeat : MonoBehaviour
+[AutoStaticsCleanup]
+public partial class PlayerHeat : MonoBehaviour
 {
-    [SerializeField]
-    Slider heatSlider;
+    private TemperatureUI temperatureUI;
     private float maxTemp = 100;
-    public float currentTemp = 100;
+    private float currentTemp = 100;
 
     private float snowDeltaTemp = -10f;
     [SerializeField] private float defaultDeltaTemp = -1f;
@@ -20,6 +21,8 @@ public class PlayerHeat : MonoBehaviour
     {
         instance = this;
         die = GetComponentInChildren<PlayerDie>();
+        temperatureUI = FindAnyObjectByType<TemperatureUI>();
+        if (temperatureUI == null) Debug.LogError("TemperatureUI not found in the scene. Please ensure it is present.");
     }
     public bool IsHeated()
     {
@@ -36,7 +39,7 @@ public class PlayerHeat : MonoBehaviour
             die.playerGrabbed();
         }
 
-        heatSlider.value = currentTemp;
+        temperatureUI?.SetTemperaturePercentage(currentTemp / maxTemp);
     }
     
     public void SetDefaultDeltaTemp()
