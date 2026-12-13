@@ -1,7 +1,9 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyMovement : MonoBehaviour
+[AutoStaticsCleanup]
+public partial class EnemyMovement : MonoBehaviour
 {
     public enum MovementGoal
     {
@@ -19,6 +21,10 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float randomMoveRadius = 5f;
     [SerializeField] private float coneRotationSpeed = 10f;
     [SerializeField] private LayerMask layerMaskObstacle;
+    [SerializeField] private AudioSource notifiedSound;
+    [SerializeField] private AudioSource walkingSound;
+    [SerializeField] private float radiusOfHearing = 10f;
+    private static float walkSoundPlayedTime = 0f;
 
     private ConeVision coneVision;
     private NavMeshAgent agent;
@@ -126,6 +132,7 @@ public class EnemyMovement : MonoBehaviour
             if (coneVision.IsPlayerInSight)
             {
                 lookDirection = (player.transform.position - transform.position).normalized;
+                if (chaseTimer <= 0f && !notifiedSound.isPlaying) notifiedSound.Play(); 
                 chaseTimer = chaseTimeout;
                 lastKnownPlayerPosition = player.transform.position;
                 agent.SetDestination(lastKnownPlayerPosition);
@@ -171,6 +178,7 @@ public class EnemyMovement : MonoBehaviour
         {
             Attack();
         }
+        HandleWalkAudio(is_attacking);
     }
 
     void Attack()
@@ -240,6 +248,7 @@ public class EnemyMovement : MonoBehaviour
     {
         //Debug.Log("Noise heard at position: " + noisePosition);
         lastPlayerPositionExtended = noisePosition;
+        if (chaseTimer <= 0f && !notifiedSound.isPlaying) notifiedSound.Play(); 
         chaseTimer = chaseTimeout;
     }
 
@@ -309,8 +318,25 @@ public class EnemyMovement : MonoBehaviour
         heat_happy += Time.deltaTime;
     }
 
+    private void HandleWalkAudio(bool isAttaking)
+    {
+        walkingSound.volume = 1 - Mathf.Clamp01(Vector2.Distance(transform.position, player.transform.position) / radiusOfHearing);
+        if (!isAttaking && agent.velocity.magnitude > 0.1f)
+        {
+            if (!walkingSound.isPlaying && Time.time - walkSoundPlayedTime > 0.1f)
+            {
+                walkingSound.Play();
+                walkSoundPlayedTime = Time.time;
+            }
+        }
+        else if (walkingSound.isPlaying)
+        {
+            walkingSound.Stop();
+        }
+    }
 
-    void OnDrawGizmos()
+
+    void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
         Gizmos.DrawLine(transform.position, lastPlayerPositionExtended);

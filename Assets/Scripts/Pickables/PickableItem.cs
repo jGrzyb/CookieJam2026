@@ -16,6 +16,7 @@ public class PickableItem : MonoBehaviour
 
     public void PickUp()
     {
+
         WeaponHolder.instance.holdingType = itemType;
         Destroy(gameObject);
     }
@@ -31,7 +32,7 @@ public class PickableItem : MonoBehaviour
     
     private void OnTriggerStay2D(Collider2D other)
     {
-        Debug.Log(other.name);
+        // Debug.Log(other.name);
         if (other.CompareTag("Player") && WeaponHolder.instance.itemInProximity == null)
         {
             WeaponHolder.instance.itemInProximity = this;
