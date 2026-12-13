@@ -12,7 +12,7 @@ public class EnemyGrab : MonoBehaviour
         if (other.tag == "Player" && (WeaponHolder.instance.holdingType != PickableItem.Type.AXE || enemyMovement.isGrabbing))
         {
             anim.SetTrigger("Grabbed");
-            PlayerDie.instance.playerGrabbed();
+            PlayerDie.instance.playerGrabbed(true);
         }
     }
 }
