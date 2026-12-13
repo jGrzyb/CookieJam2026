@@ -90611,10 +90611,6 @@ PrefabInstance:
       propertyPath: heatSlider
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 2492877835115913983, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
-      propertyPath: defaultDeltaTemp
-      value: -1.5
-      objectReference: {fileID: 0}
     - target: {fileID: 5342112918742640785, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
       propertyPath: MaxDieTime
       value: 3
@@ -90669,7 +90665,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6760243695963334011, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
       propertyPath: m_NormalizedViewPortRect.y
-      value: 0
+      value: 0.114516124
       objectReference: {fileID: 0}
     - target: {fileID: 6760243695963334011, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
       propertyPath: m_NormalizedViewPortRect.width
@@ -90677,7 +90673,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6760243695963334011, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
       propertyPath: m_NormalizedViewPortRect.height
-      value: 1
+      value: 0.77026206
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

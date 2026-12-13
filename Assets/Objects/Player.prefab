@@ -997,7 +997,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8733fadb190704a859db3a0d3d0dc85c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  defaultDeltaTemp: -3
+  defaultDeltaTemp: -1
 --- !u!114 &2780051354921414125
 MonoBehaviour:
   m_ObjectHideFlags: 0
