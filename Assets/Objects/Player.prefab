@@ -390,9 +390,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0.0486618
-    width: 2
-    height: 2.0118613
+    y: 0.87096775
+    width: 0.51337504
+    height: 0.40917337
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -698,7 +698,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -3
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6306086148849396726, guid: 6753939010fec4b1e8eaab7e5ea775a6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -997,8 +997,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8733fadb190704a859db3a0d3d0dc85c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  heatSlider: {fileID: 0}
-  currentTemp: 100
   defaultDeltaTemp: -3
 --- !u!114 &2780051354921414125
 MonoBehaviour:
@@ -1058,6 +1056,7 @@ MonoBehaviour:
   axeSound: {fileID: 5478297843432762442}
   fireSound: {fileID: 2177972261366713488}
   axeKillHitbox: {fileID: 8232581542001090496}
+  useCooldown: 1
 --- !u!114 &5342112918742640785
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -20,7 +20,6 @@ public class DoorToDestroy : IInteractable
         {
             doorCollider.enabled = false;
             doorSpriteRenderer.enabled = false;
-            WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
 
             noiseMaker.MakeNoise(transform.position);
             StartCoroutine(DestroyDoorAfterDelay());
@@ -30,6 +29,9 @@ public class DoorToDestroy : IInteractable
     private IEnumerator DestroyDoorAfterDelay()
     {
         yield return new WaitWhile(() => noiseMaker.noiseParticleSystem.IsAlive(true));
+        // yield return new WaitForSeconds(0.15f);
+            WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
+        
         Destroy(gameObject);
     }
 }

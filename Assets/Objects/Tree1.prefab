@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5217569282415429137}
   - component: {fileID: 3569408543281468742}
   - component: {fileID: 1464063223367730475}
+  - component: {fileID: -1412447906051466036}
   m_Layer: 7
   m_Name: Tree1
   m_TagString: Untagged
@@ -130,6 +131,22 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 1.4
+--- !u!114 &-1412447906051466036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 264836865206285491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
+  m_OverrideArea: 1
+  m_Area: 1
+  m_IgnoreFromBuild: 0
+  m_AffectedAgents: ffffffffi
 --- !u!1 &7417489506211274631
 GameObject:
   m_ObjectHideFlags: 0
