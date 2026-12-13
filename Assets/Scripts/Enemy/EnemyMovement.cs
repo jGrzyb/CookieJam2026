@@ -15,9 +15,10 @@ public partial class EnemyMovement : MonoBehaviour
     }
 
 
-    [SerializeField] private MovementGoal movement = MovementGoal.None;
+    [SerializeField] public MovementGoal movement = MovementGoal.None;
     [SerializeField] private HeatingRoom heat = null;
     [SerializeField] private float chaseTimeout = 5f;
+    [SerializeField] private float fireChaseTimeout = 1f;
     [SerializeField] private float chaseOvershootDistance = 10f;
     [SerializeField] private float randomMoveRadius = 5f;
     [SerializeField] private float coneRotationSpeed = 10f;
@@ -271,6 +272,13 @@ public partial class EnemyMovement : MonoBehaviour
         lastPlayerPositionExtended = noisePosition;
         if (chaseTimer <= 0f && !notifiedSound.isPlaying) notifiedSound.Play(); 
         chaseTimer = chaseTimeout;
+    }
+    public void OnFireSeen(Vector2 noisePosition)
+    {
+        Debug.Log("FIREEEEEEE " + noisePosition);
+        lastPlayerPositionExtended = noisePosition;
+        // if (chaseTimer <= 0f && !notifiedSound.isPlaying) notifiedSound.Play(); 
+        chaseTimer = 10f;
     }
 
     private void RandomDestination()

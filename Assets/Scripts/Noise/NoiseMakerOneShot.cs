@@ -15,8 +15,15 @@ public class NoiseMakerOneShot : NoiseMaker
         main.loop = false;
     }
 
+    public void TEST()
+    {
+        Debug.Log("TESTING NOISE MAKER");
+            
+    }
+
     public void MakeNoise(Vector2 position)
     {
+        Debug.Log("Making noise at position: " + position);
         NotifyEnemies(position);
         noiseParticleSystem.Play();
     }
