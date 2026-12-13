@@ -9,7 +9,8 @@ public class NoiseMakerOnWalk : NoiseMaker
     protected override void Awake()
     {
         base.Awake();
-        bool success = TryGetComponent(out Collider2D _);
+        bool success = TryGetComponent(out Collider2D collider);
+        collider.excludeLayers = ~collider.includeLayers;
         if (!success)
         {
             Debug.LogError("NoiseMaker requires a Collider2D component.");
