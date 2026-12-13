@@ -15036,9 +15036,9 @@ BoxCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
+    border: {x: 0.6875, y: 0.5625, z: 0.75, w: 0.5625}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 2}
+    oldSize: {x: 4.1875, y: 3.6875}
     newSize: {x: 150, y: 400}
     adaptiveTilingThreshold: 0
     drawMode: 2
@@ -15095,7 +15095,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 7a7f932eebcb69a4dad691beed7b1231, type: 3}
+  m_Sprite: {fileID: 2555238416136873046, guid: 374c2538e63bd8a4ebf7769ace479a6a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -15121,67 +15121,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &2009250894
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3013433907559520335, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_Name
-      value: DoorToDestroy (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.6395
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2.67
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.19
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7674995752352233931, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b298e30e861759ef5ba111419b9b799f, type: 3}
 --- !u!1 &2018409894
 GameObject:
   m_ObjectHideFlags: 0
@@ -16586,6 +16525,5 @@ SceneRoots:
   - {fileID: 1824764529}
   - {fileID: 889322695}
   - {fileID: 937561550}
-  - {fileID: 2009250894}
   - {fileID: 88893923}
   - {fileID: 834190239}
