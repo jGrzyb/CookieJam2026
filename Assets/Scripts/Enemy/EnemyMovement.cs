@@ -18,7 +18,7 @@ public partial class EnemyMovement : MonoBehaviour
     [SerializeField] public MovementGoal movement = MovementGoal.None;
     [SerializeField] private HeatingRoom heat = null;
     [SerializeField] private float chaseTimeout = 5f;
-    [SerializeField] private float fireChaseTimeout = 1f;
+    [SerializeField] private float fireChaseTimeout = 1f;  // to kurwa jest przeklęte
     [SerializeField] private float chaseOvershootDistance = 10f;
     [SerializeField] private float randomMoveRadius = 5f;
     [SerializeField] private float coneRotationSpeed = 10f;
