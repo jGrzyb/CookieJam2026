@@ -68,6 +68,7 @@ MonoBehaviour:
   notifiedSound: {fileID: 7568594859420916484}
   walkingSound: {fileID: 6772362349314484151}
   radiusOfHearing: 10
+  road: {fileID: 0}
   targetDebug: {fileID: 0}
   attackTimer: 0
   attackTimeout: 1
@@ -79,6 +80,9 @@ MonoBehaviour:
   isGrabbing: 0
   isInSnow: 0
   enemySprite: {fileID: 6916416149898262867}
+  enemyBodyOnGround: {fileID: 989923550829547288, guid: bb4e821106ca94efaa050ab8f0d66fca, type: 3}
+  enemyBodyFalling: {fileID: 989923550829547288, guid: ce9c84cf1b0744ec7b30062b41b50984, type: 3}
+  coneRotation: {fileID: 5209323012269779829}
   heat_happy: 10
   exploring: 1
 --- !u!114 &9030231491844277858
