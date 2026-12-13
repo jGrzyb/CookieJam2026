@@ -30,7 +30,7 @@ public class DoorToDestroy : IInteractable
     {
         yield return new WaitWhile(() => noiseMaker.noiseParticleSystem.IsAlive(true));
         // yield return new WaitForSeconds(0.15f);
-            WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
+            // WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
         
         Destroy(gameObject);
     }
