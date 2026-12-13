@@ -7,6 +7,7 @@ public class RoadGen : MonoBehaviour
     List<List<Vector2>> paths = new List<List<Vector2>>();
     public int num = 10;
     public int new_id = 0;
+    public List<EnemyMovement> road_users;
     void Start()
     {
         for (int i = 0; i < num; i++)
@@ -22,10 +23,21 @@ public class RoadGen : MonoBehaviour
             for (int i = 0; i < num; i++)
             {
                 float t = (float)i/(float)num;
-                Vector3 p=step_obj.localToWorldMatrix*new Vector3(0.0f,1.0f-2.0f*t,0.0f);
+                Vector3 p=step_obj.localToWorldMatrix*new Vector4(0.0f,0.5f-t,0.0f,1.0f);
+                // Debug.Log(p);
                 paths[i].Add(p);
             }
         }
+        for (int i = 0; i < num; i++)
+        {
+            var t = "PATH_";
+            foreach(Vector2 p in paths[i])
+            {
+                t += p.ToString() + "_";
+            }
+            Debug.Log(t);
+        }
+
 
     }
 
@@ -43,7 +55,7 @@ public class RoadGen : MonoBehaviour
         float v = 0.0f;
         for (int i = 0; i < num; i++)
         {
-            v = Mathf.Max(1.0f, (paths[i][move_id + 1] - paths[i][move_id]).magnitude);
+            v = Mathf.Max(v, (paths[i][move_id + 1] - paths[i][move_id]).magnitude);
         }
         return v;
     }
