@@ -31,7 +31,7 @@ Material:
     m_Floats:
     - _res_x: 640
     - _res_y: 360
-    - _sound: 0.72
+    - _sound: 1.55
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _orgin: {r: 0.5, g: 0.5, b: 1, a: 1}
