@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class LookAtMouse : MonoBehaviour
 {
     public static LookAtMouse instance;
+    public Camera camera;
 
     private void Start()
     {
@@ -19,7 +20,7 @@ public class LookAtMouse : MonoBehaviour
         {
             return;
         }
-        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()); 
+        Vector2 mousePos = camera.ScreenToWorldPoint(Mouse.current.position.ReadValue()); 
         Vector2 direction = mousePos - new Vector2(transform.position.x, transform.position.y);
         transform.rotation = Quaternion.FromToRotation(Vector3.up, direction);
 

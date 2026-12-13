@@ -8,8 +8,8 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Sprite-Lit-Default Variant 1
-  m_Shader: {fileID: 4800000, guid: e260cfa7296ee7642b167f1eb5be5023, type: 3}
-  m_Parent: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_Shader: {fileID: 4800000, guid: d4cc8ed97abd93441a3a8cfd5667c54e, type: 3}
+  m_Parent: {fileID: 2100000, guid: 56979ad9124a14648baef07b86c40b53, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
@@ -26,6 +26,7 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats: []
-    m_Colors: []
+    m_Colors:
+    - _BaseColor: {r: 0.5924529, g: 0.21350661, b: 0.21350661, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

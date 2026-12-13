@@ -6,6 +6,8 @@ Shader"Custom/NewUnlitUniversalRenderPipelineShader"
         [MainTexture] _BaseMap("Base Map", 2D) = "white" {}
         _orgin("WaveOgrin", vector) = (1,1,1,1)
         _sound("Sound", float) = 1
+        _res_x("Resolution X",int) = 160
+        _res_y("Resolution X",int) = 90
     }
 
     SubShader
@@ -34,13 +36,15 @@ Shader"Custom/NewUnlitUniversalRenderPipelineShader"
             };
 
             TEXTURE2D(_BaseMap);
-            SAMPLER(sampler_BaseMap);
+            SAMPLER(sampler_point_repeat);
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor;
                 float4 _BaseMap_ST;
 float4 _orgin;
 float _sound;
+int _res_x;
+int _res_y;
             CBUFFER_END
 
             Varyings vert(Attributes IN)
@@ -53,12 +57,15 @@ float _sound;
 
             half4 frag(Varyings IN) : SV_Target
 {
-    float r = length(IN.uv - float2(_orgin.x, _orgin.y));
+    int2 uvi = int2(IN.uv.x * _res_x, IN.uv.y * _res_y);
+    float2 uv = float2(float(uvi.x) / float(_res_x), float(uvi.y) / float(_res_y));
+    
+    float r = length(uv - float2(_orgin.x, _orgin.y));
     float addi = _sound * max(sin(r + _Time.y * 2.0)-0.9,0.0);
     
-    float2 uv2 = 0.5 * (IN.uv - float2(_orgin.x, _orgin.y)) * (1.0 + addi) + float2(_orgin.x, _orgin.y);
+    float2 uv2 = 0.5 * (uv - float2(_orgin.x, _orgin.y)) * (1.0 + addi) + float2(_orgin.x, _orgin.y);
     
-    half4 color = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv2) * _BaseColor;
+    half4 color = SAMPLE_TEXTURE2D(_BaseMap, sampler_point_repeat, uv2) * _BaseColor;
     return color;
 }
             ENDHLSL

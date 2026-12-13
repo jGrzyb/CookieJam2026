@@ -96,8 +96,8 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1
-    height: 1
+    width: 0.99999994
+    height: 0.9992378
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -486,6 +486,9 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   itemInProximity: {fileID: 0}
+  PickupLayers:
+    serializedVersion: 2
+    m_Bits: 0
   onItemUsed:
     m_PersistentCalls:
       m_Calls: []
@@ -704,6 +707,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 299e45279c24149bc9dad57fc30a6362, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  camera: {fileID: 6760243695963334011}
 --- !u!95 &5518407551810834523
 Animator:
   serializedVersion: 7
