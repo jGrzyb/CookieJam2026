@@ -7433,6 +7433,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6045318139838443629}
     m_Modifications:
+    - target: {fileID: 220475885532447668, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 220475885532447668, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 220475885532447668, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1613925428856599488, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
       propertyPath: m_Name
       value: HeatCircle (7)
@@ -7841,6 +7853,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6045318139838443629}
     m_Modifications:
+    - target: {fileID: 220475885532447668, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 220475885532447668, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 220475885532447668, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1613925428856599488, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
       propertyPath: m_Name
       value: HeatCircle (3)
@@ -8043,6 +8067,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6045318139838443629}
     m_Modifications:
+    - target: {fileID: 220475885532447668, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 220475885532447668, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 220475885532447668, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1613925428856599488, guid: 06abc7d9e2df447bba2d4ee665962120, type: 3}
       propertyPath: m_Name
       value: HeatCircle (4)
