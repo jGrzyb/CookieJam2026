@@ -9,10 +9,13 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 3cc9a01a4aea50902a20795af277ae08
   - enabled: 1
+    path: Assets/Scenes/CutScene.unity
+    guid: 7e80ae7076d5fd00b8e1e0e2b66d25de
+  - enabled: 1
     path: Assets/Scenes/level3.unity
     guid: a059cd7a071924141a1a2c823eeb21c5
   - enabled: 1
-    path: Assets/Scenes/win.unity
-    guid: 86e0110bbd4025d44b0c9339af8f4172
+    path: Assets/Scenes/Win.unity
+    guid: 461fc899335900db8af20b16d984ac1f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
