@@ -255,7 +255,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_2
+      name: axe
       rect:
         serializedVersion: 2
         x: 68
@@ -299,7 +299,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_4
+      name: r1
       rect:
         serializedVersion: 2
         x: 136
@@ -321,7 +321,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_5
+      name: g1
       rect:
         serializedVersion: 2
         x: 170
@@ -343,7 +343,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_6
+      name: blood
       rect:
         serializedVersion: 2
         x: 204
@@ -365,7 +365,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_7
+      name: dead1
       rect:
         serializedVersion: 2
         x: 238
@@ -387,7 +387,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_8
+      name: rjump1
       rect:
         serializedVersion: 2
         x: 272
@@ -453,7 +453,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_11
+      name: wood
       rect:
         serializedVersion: 2
         x: 68
@@ -497,7 +497,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_13
+      name: rw1
       rect:
         serializedVersion: 2
         x: 136
@@ -519,7 +519,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_14
+      name: g2
       rect:
         serializedVersion: 2
         x: 170
@@ -563,7 +563,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_17
+      name: rjump2
       rect:
         serializedVersion: 2
         x: 272
@@ -629,7 +629,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_20
+      name: woodInHand
       rect:
         serializedVersion: 2
         x: 68
@@ -673,7 +673,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_22
+      name: rw2
       rect:
         serializedVersion: 2
         x: 136
@@ -695,7 +695,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_23
+      name: g3
       rect:
         serializedVersion: 2
         x: 170
@@ -717,7 +717,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_24
+      name: dead3
       rect:
         serializedVersion: 2
         x: 238
@@ -761,7 +761,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_26
+      name: axe1
       rect:
         serializedVersion: 2
         x: 68
@@ -783,7 +783,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_27
+      name: rw3
       rect:
         serializedVersion: 2
         x: 136
@@ -805,7 +805,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_29
+      name: axe2
       rect:
         serializedVersion: 2
         x: 68
@@ -827,7 +827,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_30
+      name: rw4
       rect:
         serializedVersion: 2
         x: 136
@@ -871,7 +871,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_32
+      name: axe3
       rect:
         serializedVersion: 2
         x: 68
@@ -893,7 +893,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_33
+      name: rw5
       rect:
         serializedVersion: 2
         x: 136
@@ -915,7 +915,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Player3_16
+      name: dead2
       rect:
         serializedVersion: 2
         x: 238
@@ -981,7 +981,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player3_0
+      name: rjump3
       rect:
         serializedVersion: 2
         x: 272
@@ -1019,42 +1019,43 @@ TextureImporter:
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":34.0,"y":34.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Player3_0: -2474250949257483082
-      Player3_11: 3070176432431984239
-      Player3_13: -8566859580851875557
-      Player3_14: 7445185219422906763
+      Player3_1: -1373583848
       Player3_15: 4545965063162761034
-      Player3_16: -4802080391332860362
-      Player3_17: 5445869224302102320
-      Player3_2: -784343451983666409
-      Player3_20: -604864046605985744
-      Player3_22: 8442817667078217336
-      Player3_23: 6443034169967087296
-      Player3_24: -5339114818385844614
-      Player3_26: -6306086148849396726
-      Player3_27: 818132517857617762
-      Player3_29: 3670272368936831339
-      Player3_30: -1166439115882624986
-      Player3_32: -2710113015911802316
-      Player3_33: -530906763
       Player3_34: 415286348
-      Player3_4: -8356683577237979320
-      Player3_5: 5671596469810857952
-      Player3_6: -1743896084069932923
-      Player3_7: 7261982912586501598
-      Player3_8: 7261346908197745683
       a1: -2651039445283772561
       a2: 6565146238074197435
       a3: -1196779322767078473
+      axe: -784343451983666409
+      axe1: -6306086148849396726
+      axe2: 3670272368936831339
+      axe3: -2710113015911802316
+      blood: -1743896084069932923
       d1: -7049311782475203411
       d2: 6119375104814541964
       d3: 1504950636136907478
       d4: -47014163
-      player3_0: -310871973
+      dead1: 7261982912586501598
+      dead2: -4802080391332860362
+      dead3: -5339114818385844614
+      g1: 5671596469810857952
+      g2: 7445185219422906763
+      g3: 6443034169967087296
+      r1: -8356683577237979320
+      rjump1: 7261346908197745683
+      rjump2: 5445869224302102320
+      rjump3: -310871973
+      rw1: -8566859580851875557
+      rw2: 8442817667078217336
+      rw3: 818132517857617762
+      rw4: -1166439115882624986
+      rw5: -530906763
       w1: -137667490161969035
       w2: 6778320259863441521
       w3: -6533784415529432678
       w4: -116976880290051638
       w5: -8882288724314610300
+      wood: 3070176432431984239
+      woodInHand: -604864046605985744
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

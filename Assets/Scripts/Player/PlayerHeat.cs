@@ -33,7 +33,7 @@ public class PlayerHeat : MonoBehaviour
         currentTemp = Mathf.Clamp(currentTemp, 0, maxTemp);
         if (currentTemp <= 0)
         {
-            die.die();
+            die.playerGrabbed();
         }
 
         heatSlider.value = currentTemp;

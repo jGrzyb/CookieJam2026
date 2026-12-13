@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     public Animator animator;
     
     public static PlayerMovement instance;
+    public bool isEnabledToMove = true;
     
     public float dodgeDistance = 3.0f;
     public float getUpTime = 1.0f;
@@ -34,6 +35,11 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!isEnabledToMove)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
         Movement();
         Dodge();
     }

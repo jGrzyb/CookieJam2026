@@ -35,16 +35,24 @@ public class EnemyMovement : MonoBehaviour
     private bool isAttackDone = false;
     [SerializeField] private float attackTimer = 0f;
     [SerializeField] private float attackTimeout = 1f;
+    [SerializeField] private float attackForce = 15f;
     [SerializeField] private float attackAni = 0.2f;
+    
 
     [SerializeField] private float layingTimer = 0f;
     [SerializeField] private float layingTimeout = 1.5f;
 
+    [SerializeField] private Animator anim;
+
+    private Rigidbody2D rb;
+    
     public GameObject enemySprite;
-    [SerializeField] private GameObject enemySpriteLay;
+    [SerializeField] private GameObject touchHitbox;
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        anim = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
         if (agent == null) { Debug.LogError("NavMeshAgent component not found."); }
         agent.updateRotation = false;
         agent.updateUpAxis = false;
@@ -89,6 +97,7 @@ public class EnemyMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        anim.SetFloat("Speed", agent.velocity.magnitude);
         bool is_attacking = attackTimer > attackTimeout;
         if (!is_attacking)
         {
@@ -144,45 +153,48 @@ public class EnemyMovement : MonoBehaviour
             layingTimer = 0.0f;
             isAttackDone = false;
             enemySprite.SetActive(true);
-            enemySpriteLay.SetActive(false);
+            touchHitbox.SetActive(true);
+            
         }
         if (is_attacking)
         {
-            agent.SetDestination(transform.position);
-            layingTimer += Time.deltaTime;
-            attackCone.gameObject.SetActive(true);
-            attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, layingTimer / attackAni);
-            if (layingTimer > attackAni)
-            {
-                attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, 0.2f);
-                enemySpriteLay.SetActive(true);
-                enemySprite.SetActive(false);
-                enemySpriteLay.transform.position=0.5f*( player.transform.position+transform.position);
-                if (!isAttackDone)
-                {
-                    isAttackDone = true;
-                    if (attackCone.isPlayerInCone)
-                    {
-                        playerDie.die();
-                    }
-                    if (coneVision.isPlayerInCone)
-                    {
-                        playerDie.die();
-                    }
-                }
-            }
-            if (layingTimer > layingTimeout)
-            {
-                if (coneVision.isPlayerInCone && WeaponHolder.instance.holdingType == PickableItem.Type.AXE)
-                {
-                    Destroy(gameObject);
-                    WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
-                }
-                //playerDie.die();
-                attackTimer = 0.0f;
-            }
+            Attack();
         }
     }
+
+    void Attack()
+    {
+        agent.SetDestination(transform.position);
+        layingTimer += Time.deltaTime;
+        attackCone.gameObject.SetActive(true);
+        attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, layingTimer / attackAni);
+        touchHitbox.SetActive(true);
+        if (layingTimer > attackAni)
+        {
+            attackCone.gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f, 1.0f, 1.0f, 0.2f);
+    
+            anim.SetBool("isAttacking", true);
+            // Quaternion rotationTowardsPlayer = Quaternion.LookRotation(Vector2.right, player.transform.position - transform.position);
+            // rb.AddForce(rotationTowardsPlayer * attackForce, ForceMode2D.Impulse);
+            // enemySprite.SetActive(false);
+            // if (!isAttackDone)
+            // {
+            //     isAttackDone = true;
+            //
+            // }
+        }
+        // if (layingTimer > layingTimeout)
+        // {
+        //     if (coneVision.isPlayerInCone && WeaponHolder.instance.holdingType == PickableItem.Type.AXE)
+        //     {
+        //         Destroy(gameObject);
+        //         WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
+        //     }
+        //     //playerDie.die();
+        //     attackTimer = 0.0f;
+        // }
+    }
+    
 
     public void OnNoiseHeard(Vector2 noisePosition)
     {

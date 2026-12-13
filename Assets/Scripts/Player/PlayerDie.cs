@@ -4,13 +4,21 @@ using UnityEngine.SceneManagement;
 public class PlayerDie : MonoBehaviour
 {
     public float DieTimer = 0.0f;
-    public float MaxDieTime = 1.0f;
+    public float MaxDieTime = 2.0f;
     public bool isDead=false;
     public GameObject body;
-    public void die()
+    public static PlayerDie instance;
+    [SerializeField] private GameObject playerVisuals;
+    public void Start()
+    {
+        instance = this;
+    }
+    public void playerGrabbed()
     {
         isDead = true;
-        body.SetActive(true);
+        Instantiate(body, transform.position, LookAtMouse.instance.transform.rotation);
+        PlayerMovement.instance.isEnabledToMove = false;
+        playerVisuals.SetActive(false);
     }
 
     // Update is called once per frame
