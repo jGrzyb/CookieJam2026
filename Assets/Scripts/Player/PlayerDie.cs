@@ -52,6 +52,7 @@ public partial class PlayerDie : MonoBehaviour
 
     public IEnumerator ShowDeathScreenCoroutine(bool isCaught)
     {
+        yield return new WaitForSeconds(1f);
         DeathScreenUI deathScreenUI = FindAnyObjectByType<DeathScreenUI>();
         if (deathScreenUI != null)
         {
@@ -62,6 +63,6 @@ public partial class PlayerDie : MonoBehaviour
             Debug.LogError("DeathScreenUI not found in the scene. Please ensure it is present.");
         }
 
-        yield return new WaitForSeconds(MaxDieTime);
+        yield return new WaitForSeconds(2);
     }
 }

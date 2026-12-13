@@ -88554,6 +88554,10 @@ PrefabInstance:
       propertyPath: defaultDeltaTemp
       value: -1.5
       objectReference: {fileID: 0}
+    - target: {fileID: 5342112918742640785, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
+      propertyPath: MaxDieTime
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5361195081348117404, guid: 507d8173cc1caae0bbf1e0b9a66ebc26, type: 3}
       propertyPath: m_Name
       value: Player
