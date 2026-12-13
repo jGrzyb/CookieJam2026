@@ -7,6 +7,7 @@ public class Furnace : MonoBehaviour
     [SerializeField]
     private LayerMask playerLayerMask;
     public GameObject lightView;
+    [SerializeField] private NoiseMakerOneShot noiseMaker;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,6 +26,8 @@ public class Furnace : MonoBehaviour
             WeaponHolder.instance.holdingType = PickableItem.Type.NONE;
             WeaponHolder.instance.PlayFireSound();
             // TODO odpala dupny dźwięk ale niewidzialny + cutscenka
+            noiseMaker.MakeNoise(transform.position);
+            FurnaceSlide.instance.StartSlideAnimation();
             Debug.Log(heatingRoom.name);
             //Debug.Log(heatingRoom.transform.parent.name);
             if (lightView != null)

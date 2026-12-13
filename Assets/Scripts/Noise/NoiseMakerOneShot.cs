@@ -20,4 +20,6 @@ public class NoiseMakerOneShot : NoiseMaker
         NotifyEnemies(position);
         noiseParticleSystem.Play();
     }
+    
+    
 }
