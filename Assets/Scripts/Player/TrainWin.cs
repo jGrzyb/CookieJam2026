@@ -9,7 +9,7 @@ public class TrainWin : MonoBehaviour
         if (other.CompareTag("Player"))
         {
 
-            SceneManager.LoadScene(1);
+            SceneManager.LoadScene("Win");
         }
     }
 }
