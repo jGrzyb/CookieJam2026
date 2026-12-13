@@ -295,7 +295,7 @@ public partial class EnemyMovement : MonoBehaviour
                 if (patrol_free_time)
                 {
                     randomDestination = road.get_point(road_id, road_point + 1);
-                    road_diff = road.distance(road_point) / 4.0f;
+                    road_diff = road.distance(road_point) / 3.0f;
                     road_time = 0.0f;
                     road_point += 1;
                     patrol_free_time = false;
