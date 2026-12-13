@@ -4,9 +4,10 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using System.Collections;
+using Unity.Scripting.LifecycleManagement;
 
-
-public class WeaponHolder : MonoBehaviour
+[AutoStaticsCleanup]
+public partial class WeaponHolder : MonoBehaviour
 {
     [SerializeField]
     Dictionary<PickableItem.Type, GameObject> itemPrefabs = new Dictionary<PickableItem.Type, GameObject>();
@@ -29,6 +30,10 @@ public class WeaponHolder : MonoBehaviour
     [SerializeField] private LayerMask PickupLayers;
     
     public UnityEvent onItemUsed;
+    [SerializeField] private AudioSource pickupSound;
+    [SerializeField] private AudioSource axeSound;
+    [SerializeField] private AudioSource fireSound;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -72,6 +77,7 @@ public class WeaponHolder : MonoBehaviour
         if(equipAction.WasPressedThisFrame() && instance.holdingType == PickableItem.Type.NONE && instance.itemInProximity != null)
         {
             itemInProximity.PickUp();
+            if (!pickupSound.isPlaying) pickupSound.Play();
         } else if (equipAction.WasPressedThisFrame())
         {
             DropItem();
@@ -93,4 +99,14 @@ public class WeaponHolder : MonoBehaviour
                 break;
         }
     }
+
+    public void PlayAxeSound()
+    {
+        axeSound.Play();   
+    }
+        
+    public void PlayFireSound()
+    {
+        fireSound.Play();
+    } 
 }
