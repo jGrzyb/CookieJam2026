@@ -72,7 +72,7 @@ MonoBehaviour:
   targetDebug: {fileID: 0}
   attackTimer: 0
   attackTimeout: 1
-  attackForce: 8
+  attackForce: 15
   grabbingTime: 0.5
   layingTimer: 0
   layingTimeout: 1.5
@@ -498,7 +498,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &742119061704646644
 Transform:
   m_ObjectHideFlags: 0
@@ -903,7 +903,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7520423246377965468
 Transform:
   m_ObjectHideFlags: 0
@@ -1117,8 +1117,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5209323012269779829}
-  - component: {fileID: 3514183891202697571}
   - component: {fileID: 6885622630165085643}
+  - component: {fileID: 7794657062942000273}
   m_Layer: 11
   m_Name: Cone
   m_TagString: Untagged
@@ -1145,7 +1145,24 @@ Transform:
   - {fileID: 4985793874028666922}
   m_Father: {fileID: 7472869453525872765}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!60 &3514183891202697571
+--- !u!114 &6885622630165085643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6576148038657279989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e21cdcf0466d168f814e0ff1270c293, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConeVision
+  LayerMask:
+    serializedVersion: 2
+    m_Bits: 448
+  isPlayerInCone: 0
+  isAttactCone: 0
+--- !u!60 &7794657062942000273
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1191,29 +1208,11 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0, y: 0}
-      - {x: 3, y: -3}
-      - {x: 4, y: -1}
-      - {x: 4, y: 1}
-      - {x: 3, y: 3}
+    - - {x: 10, y: 4}
+      - {x: 0, y: 0.5}
+      - {x: 0, y: -0.5}
+      - {x: 10, y: -4}
   m_UseDelaunayMesh: 1
---- !u!114 &6885622630165085643
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6576148038657279989}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e21cdcf0466d168f814e0ff1270c293, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ConeVision
-  LayerMask:
-    serializedVersion: 2
-    m_Bits: 448
-  isPlayerInCone: 0
-  isAttactCone: 0
 --- !u!1 &6916416149898262867
 GameObject:
   m_ObjectHideFlags: 0
