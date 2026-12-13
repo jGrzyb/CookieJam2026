@@ -56,6 +56,17 @@ public partial class WeaponHolder : MonoBehaviour
         rb.AddForce(LookAtMouse.instance.transform.up * 5f, ForceMode2D.Impulse);
         holdingType = PickableItem.Type.NONE;
     }
+    
+    public void DropItem(float force)
+    {
+        if(holdingType == PickableItem.Type.NONE)
+            return;
+        GameObject item = Instantiate(itemPrefabs[holdingType], LookAtMouse.instance.transform.position,
+            LookAtMouse.instance.transform.rotation);
+        Rigidbody2D rb = item.GetComponent<Rigidbody2D>();
+        rb.AddForce(LookAtMouse.instance.transform.up * force, ForceMode2D.Impulse);
+        holdingType = PickableItem.Type.NONE;
+    }
 
     private IEnumerator swingCoroutine()
     {
@@ -79,7 +90,7 @@ public partial class WeaponHolder : MonoBehaviour
         // Collider2D[] itemsInProximity = Physics2D.;
         axeKillHitbox.SetActive(isSwinging);
         timer += Time.deltaTime;
-        if (attackAction.WasPressedThisFrame() && timer > useCooldown)
+        if (attackAction.WasPressedThisFrame() && timer > useCooldown && !PlayerMovement.instance.isDodging)
         {
             onItemUsed.Invoke();
             StartCoroutine(swingCoroutine());

@@ -70,7 +70,6 @@ public partial class PlayerMovement : MonoBehaviour
         {
             isDodging = true;
             rb.AddForce(LookAtMouse.instance.transform.up * dodgeDistance, ForceMode2D.Impulse);
-            WeaponHolder.instance.DropItem();
             animator.SetTrigger("Dodge");
             if (!dodgeSound.isPlaying) dodgeSound.Play();
         }
@@ -81,6 +80,7 @@ public partial class PlayerMovement : MonoBehaviour
             if (dodgeTimer >= slideTime)
             {
                 rb.linearVelocity = Vector2.zero;
+                WeaponHolder.instance.DropItem(7);
                 Debug.Log("Dodged, isHeated: " + PlayerHeat.instance.IsHeated());
                 if (!PlayerHeat.instance.IsHeated())
                 {
