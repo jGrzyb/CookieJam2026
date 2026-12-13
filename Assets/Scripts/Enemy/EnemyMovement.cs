@@ -24,6 +24,8 @@ public class EnemyMovement : MonoBehaviour
     private NavMeshAgent agent;
     private GameObject player;
     private PlayerDie playerDie;
+    [SerializeField] private RoadGen road;
+    private int road_id;
 
     private Vector2 randomDestination;
     private Vector2 lastKnownPlayerPosition;
@@ -93,6 +95,12 @@ public class EnemyMovement : MonoBehaviour
         {
             InvokeRepeating(nameof(RandomPlusHeatDestination), 0f, 2f);
             heat_happy = Random.Range(0.0f, 10.0f);
+        }
+        if (movement == MovementGoal.Patrol)
+        {
+            InvokeRepeating(nameof(PatrolDestination), 0f, 0.5f);
+            road_id = road.new_id;
+            road.new_id += 1;
         }
 
 
@@ -240,6 +248,35 @@ public class EnemyMovement : MonoBehaviour
         Vector2 randomDirection = Random.insideUnitCircle.normalized;
         Vector2 newDestination = transform.position + new Vector3(randomDirection.x, randomDirection.y, 0) * randomMoveRadius;
         randomDestination = newDestination;
+    }
+    int road_point = 0;
+    float road_diff = 1.0f;
+    float road_time = 0.0f;
+    private void PatrolDestination() 
+    {
+        float delta = 0.5f;
+        road_time += delta;
+        if (road_diff<road_time)
+        {
+            if(road_point + 1 < road.transform.childCount)
+            {
+                Vector2 randomDirection = road.get_point(road_id, road_point + 1);
+                road_diff = road.distance(road_point);
+                road_time = 0.0f;
+                road_point += 1;
+            }
+            else
+            {
+                RandomDestination();
+            }
+            
+        }
+        else
+        {
+            Vector2 randomDirection = road.get_point(road_id, road_point );
+        }
+        
+
     }
 
     public float heat_happy = 10.0f;
