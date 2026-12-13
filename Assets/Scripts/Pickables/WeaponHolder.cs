@@ -77,13 +77,13 @@ public class WeaponHolder : MonoBehaviour
             DropItem();
             // copyOfHoldedItem = null;
         }
+        if(isSwinging) return;
         switch (holdingType)
         {
             case PickableItem.Type.NONE:
                 itemSprite.enabled = false;
                 break;
             case PickableItem.Type.AXE:
-                if(isSwinging) return;
                 itemSprite.enabled = true;
                 itemSprite.sprite = axeSprite;
                 break;
